@@ -1,81 +1,474 @@
-status: failure
-run: 38 (48664067722)
-commit: e5b4139fe12d37e1a6ca5ab7d5aee1db04f0a00b
-Thu Dec 10 23:00:50 UTC 2026
+status: success
+run: 39 (48668496881)
+commit: 917b15d1f4a52a05d817bca5cbf4e837db5e0b7d
+Thu Dec 10 23:32:09 UTC 2026
 
 ==================== الأخطاء المباشرة ====================
-69:[!] The request could not be completed because:
+879:[23:25:41]: ▸ [35m[[36msqflite_darwin_sqflite_darwin[0m] [1mRegisterExecutionPolicyException[0m sqflite_darwin_sqflite_darwin.bundle[0m
+883:[23:25:41]: ▸ [35m[[36mshared_preferences_foundation_shared_preferences_foundation[0m] [1mRegisterExecutionPolicyException[0m shared_preferences_foundation_shared_preferences_foundation.bundle[0m
+891:[23:25:41]: ▸ [35m[[36mshare_plus_share_plus[0m] [1mRegisterExecutionPolicyException[0m share_plus_share_plus.bundle[0m
+893:[23:25:41]: ▸ [35m[[36mnanopb_nanopb[0m] [1mRegisterExecutionPolicyException[0m nanopb_nanopb.bundle[0m
+895:[23:25:41]: ▸ [35m[[36mimage_picker_ios_image_picker_ios[0m] [1mRegisterExecutionPolicyException[0m image_picker_ios_image_picker_ios.bundle[0m
+899:[23:25:41]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9_google_maps_flutter_ios_sdk9[0m] [1mRegisterExecutionPolicyException[0m google_maps_flutter_ios_sdk9_google_maps_flutter_ios_sdk9.bundle[0m
+903:[23:25:41]: ▸ [35m[[36mgeolocator_apple_geolocator_apple[0m] [1mRegisterExecutionPolicyException[0m geolocator_apple_geolocator_apple.bundle[0m
+909:[23:25:41]: ▸ [35m[[36mgeocoding_ios_geocoding_ios[0m] [1mRegisterExecutionPolicyException[0m geocoding_ios_geocoding_ios.bundle[0m
+913:[23:25:41]: ▸ [35m[[36mfirebase_messaging_firebase_messaging[0m] [1mRegisterExecutionPolicyException[0m firebase_messaging_firebase_messaging.bundle[0m
+917:[23:25:41]: ▸ [35m[[36mapp_links_app_links[0m] [1mRegisterExecutionPolicyException[0m app_links_app_links.bundle[0m
+929:[23:25:41]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mRegisterExecutionPolicyException[0m Promises_FBLPromises.bundle[0m
+931:[23:25:41]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-UserDefaults.bundle[0m
+933:[23:25:41]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Reachability.bundle[0m
+935:[23:25:41]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Network.bundle[0m
+937:[23:25:41]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-NSData.bundle[0m
+941:[23:25:41]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Logger.bundle[0m
+943:[23:25:41]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Environment.bundle[0m
+945:[23:25:41]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle[0m
+951:[23:25:41]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mRegisterExecutionPolicyException[0m GoogleDataTransport_GoogleDataTransport.bundle[0m
+982:[23:25:41]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseMessaging.bundle[0m
+984:[23:25:41]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseInstallations.bundle[0m
+988:[23:25:41]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseCoreInternal.bundle[0m
+989:[23:25:41]: ▸ [35m[[36mGoogleMaps_GoogleMapsTarget[0m] [1mRegisterExecutionPolicyException[0m GoogleMaps_GoogleMapsTarget.bundle[0m
+992:[23:25:41]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseCore.bundle[0m
+1184:[23:26:17]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mRegisterExecutionPolicyException[0m third-party-IsAppEncrypted.o[0m
+1192:[23:26:18]: ▸ [35m[[36murl_launcher_ios[0m] [1mRegisterExecutionPolicyException[0m url_launcher_ios.o[0m
+1193:[23:26:18]: ▸ [35m[[36mshared_preferences_foundation[0m] [1mRegisterExecutionPolicyException[0m shared_preferences_foundation.o[0m
+1194:[23:26:18]: ▸ [35m[[36mshare_plus[0m] [1mRegisterExecutionPolicyException[0m share_plus.o[0m
+1196:[23:26:18]: ▸ [35m[[36mnanopb[0m] [1mRegisterExecutionPolicyException[0m nanopb.o[0m
+1197:[23:26:18]: ▸ [35m[[36mimage_picker_ios[0m] [1mRegisterExecutionPolicyException[0m image_picker_ios.o[0m
+1198:[23:26:21]: ▸ [35m[[36mgeolocator_apple[0m] [1mRegisterExecutionPolicyException[0m geolocator_apple.o[0m
+1199:[23:26:21]: ▸ [35m[[36mgeocoding_ios[0m] [1mRegisterExecutionPolicyException[0m geocoding_ios.o[0m
+1214:[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mRegisterExecutionPolicyException[0m flutter_web_auth_2.framework[0m
+1290:[23:26:39]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-NSData.o[0m
+1292:[23:26:39]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Environment.o[0m
+1293:[23:26:39]: ▸ [35m[[36mPods-Runner[0m] [1mRegisterExecutionPolicyException[0m Pods_Runner.framework[0m
+1296:[23:26:39]: ▸ [35m[[36mGoogleMapsTarget[0m] [1mRegisterExecutionPolicyException[0m GoogleMapsTarget.o[0m
+1298:[23:26:39]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Logger.o[0m
+1302:[23:26:40]: ▸ [35m[[36mFirebase[0m] [1mRegisterExecutionPolicyException[0m Firebase.o[0m
+1303:[23:26:40]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-UserDefaults.o[0m
+1304:[23:26:40]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Reachability.o[0m
+1305:[23:26:40]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mRegisterExecutionPolicyException[0m GoogleMapsUtilsObjC.o[0m
+1313:[23:26:40]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Network.o[0m
+1314:[23:26:40]: ▸ [35m[[36mFlutterFramework[0m] [1mRegisterExecutionPolicyException[0m FlutterFramework.o[0m
+1316:[23:26:40]: ▸ [35m[[36mFBLPromises[0m] [1mRegisterExecutionPolicyException[0m FBLPromises.o[0m
+1319:[23:26:40]: ▸ [35m[[36mGoogleMapsUtils[0m] [1mRegisterExecutionPolicyException[0m GoogleMapsUtils.o[0m
+1321:[23:26:40]: ▸ [35m[[36msqflite_darwin[0m] [1mRegisterExecutionPolicyException[0m sqflite_darwin.o[0m
+1322:[23:26:40]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-AppDelegateSwizzler.o[0m
+1324:[23:26:40]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mRegisterExecutionPolicyException[0m FirebaseCoreInternal.o[0m
+1325:[23:26:40]: ▸ [35m[[36mapp_links[0m] [1mRegisterExecutionPolicyException[0m app_links.o[0m
+1328:[23:26:40]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9[0m] [1mRegisterExecutionPolicyException[0m google_maps_flutter_ios_sdk9.o[0m
+1329:[23:26:40]: ▸ [35m[[36mGoogleDataTransport[0m] [1mRegisterExecutionPolicyException[0m GoogleDataTransport.o[0m
+1333:[23:26:40]: ▸ [35m[[36mFirebaseCore[0m] [1mRegisterExecutionPolicyException[0m FirebaseCore.o[0m
+1335:[23:26:41]: ▸ [35m[[36mFirebaseInstallations[0m] [1mRegisterExecutionPolicyException[0m FirebaseInstallations.o[0m
+1338:[23:26:41]: ▸ [35m[[36mfirebase_core_objc[0m] [1mRegisterExecutionPolicyException[0m firebase_core_objc.o[0m
+1340:[23:26:41]: ▸ [35m[[36mFirebaseMessaging[0m] [1mRegisterExecutionPolicyException[0m FirebaseMessaging.o[0m
+1342:[23:26:41]: ▸ [35m[[36mfirebase_core[0m] [1mRegisterExecutionPolicyException[0m firebase_core.o[0m
+1344:[23:26:41]: ▸ [35m[[36mfirebase_messaging[0m] [1mRegisterExecutionPolicyException[0m firebase_messaging.o[0m
+1347:[23:26:41]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mRegisterExecutionPolicyException[0m FlutterGeneratedPluginSwiftPackage.o[0m
+1394:[23:28:12]: ▸ [35m[[36mRunner[0m] [1mRegisterExecutionPolicyException[0m Runner.app[0m
 
 ==================== آخر السجل ====================
+[23:26:13]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUKMLParser.m[0m
+[23:26:13]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUHeatmapTileLayer.m[0m
+[23:26:13]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUGridBasedClusterAlgorithm.m[0m
+[23:26:13]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUGeometryRenderer.m[0m
+[23:26:13]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUGeoJSONParser.m[0m
+[23:26:13]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUFeature.m[0m
+[23:26:13]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUDefaultClusterRenderer.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMUClusterManager.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mCompiling[0m GMSMarker+GMUClusteritem.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleMapsTarget[0m] [1mCompiling[0m GMSEmpty.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleMapsTarget[0m] [1mLinking[0m GoogleMapsTarget.o[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORUploadBatch.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORStorageMetadata.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORStorageEventSelector.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORProductData.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetricsMetadata.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetrics.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORLogSourceMetrics.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent+GDTMetricsSupport.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent+GDTCCTSupport.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREndpoints.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORConsoleLogger.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORClock.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORAssert.m[0m
+[23:26:14]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTURLSessionDataResponse.m[0m
+[23:26:15]: ▸ [35m[[36mFirebase[0m] [1mCompiling[0m dummy.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTCompressionHelper.m[0m
+[23:26:15]: ▸ [35m[[36mFirebase[0m] [1mLinking[0m Firebase.o[0m
+[23:26:15]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[23:26:15]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromiseError.m[0m
+[23:26:15]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise.m[0m
+[23:26:15]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Wrap.m[0m
+[23:26:15]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Validate.m[0m
+[23:26:15]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Timeout.m[0m
+[23:26:15]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Then.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORUploadCoordinator.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORTransport.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORTransformer.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORRegistrar.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORReachability.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORPlatform.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetricsController.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetrics+GDTCCTSupport.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORLifecycle.m[0m
+[23:26:15]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORFlatFileStorage.m[0m
+[23:26:16]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORFlatFileStorage+Promises.m[0m
+[23:26:16]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent.m[0m
+[23:26:16]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORDirectorySizeTracker.m[0m
+[23:26:16]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTUploader.m[0m
+[23:26:16]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTUploadOperation.m[0m
+[23:26:16]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTNanopbHelpers.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Testing.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Retry.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Reduce.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Recover.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Race.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Do.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Delay.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Catch.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Await.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Async.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Any.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Always.m[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+All.m[0m
+[23:26:16]: ▸ [35m[[36murl_launcher_ios[0m] [1mLinking[0m url_launcher_ios.o[0m
+[23:26:16]: ▸ [35m[[36mFBLPromises[0m] [1mLinking[0m FBLPromises.o[0m
+[23:26:16]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqfliteOperation.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqflitePlugin.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqfliteDatabase.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqfliteDarwinResultSet.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqfliteDarwinDatabaseQueue.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqfliteDarwinDatabaseAdditions.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqfliteDarwinDatabase.m[0m
+[23:26:17]: ▸ [35m[[36msqflite_darwin[0m] [1mCompiling[0m SqfliteCursor.m[0m
+[23:26:17]: ▸ [35m[[36murl_launcher_ios[0m] [1mExtract App Intents Metadata[0m
+[23:26:17]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mRegisterExecutionPolicyException[0m third-party-IsAppEncrypted.o[0m
+[23:26:17]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mLinking[0m GoogleUtilities-Environment.o[0m
+[23:26:17]: ▸ [35m[[36mshared_preferences_foundation[0m] [1mLinking[0m shared_preferences_foundation.o[0m
+[23:26:17]: ▸ [35m[[36mshared_preferences_foundation[0m] [1mExtract App Intents Metadata[0m
+[23:26:17]: ▸ [35m[[36mimage_picker_ios[0m] [1mLinking[0m image_picker_ios.o[0m
+[23:26:17]: ▸ [35m[[36mFlutterFramework[0m] [1mLinking[0m FlutterFramework.o[0m
+[23:26:17]: ▸ [35m[[36mimage_picker_ios[0m] [1mExtract App Intents Metadata[0m
+[23:26:18]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mCompiling[0m flutter_web_auth_2_vers.c[0m
+[23:26:18]: ▸ [35m[[36murl_launcher_ios[0m] [1mRegisterExecutionPolicyException[0m url_launcher_ios.o[0m
+[23:26:18]: ▸ [35m[[36mshared_preferences_foundation[0m] [1mRegisterExecutionPolicyException[0m shared_preferences_foundation.o[0m
+[23:26:18]: ▸ [35m[[36mshare_plus[0m] [1mRegisterExecutionPolicyException[0m share_plus.o[0m
+[23:26:18]: ▸ [35m[[36mFlutterFramework[0m] [1mExtract App Intents Metadata[0m
+[23:26:18]: ▸ [35m[[36mnanopb[0m] [1mRegisterExecutionPolicyException[0m nanopb.o[0m
+[23:26:18]: ▸ [35m[[36mimage_picker_ios[0m] [1mRegisterExecutionPolicyException[0m image_picker_ios.o[0m
+[23:26:21]: ▸ [35m[[36mgeolocator_apple[0m] [1mRegisterExecutionPolicyException[0m geolocator_apple.o[0m
+[23:26:21]: ▸ [35m[[36mgeocoding_ios[0m] [1mRegisterExecutionPolicyException[0m geocoding_ios.o[0m
+[23:26:21]: ▸ [35m[[36mfirebase_core_objc[0m] [1mCompiling[0m dummy.m[0m
+[23:26:37]: ▸ [35m[[36mapp_links[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> app_links.swiftmodule[0m
+[23:26:37]: ▸ [35m[[36mapp_links[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> app_links.swiftdoc[0m
+[23:26:37]: ▸ [35m[[36mapp_links[0m] [1mCopy[0m arm64-apple-ios.abi.json -> app_links.abi.json[0m
+[23:26:37]: ▸ [35m[[36mfirebase_core[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> firebase_core.swiftmodule[0m
+[23:26:37]: ▸ [35m[[36mfirebase_core[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> firebase_core.swiftdoc[0m
+[23:26:37]: ▸ [35m[[36mfirebase_core[0m] [1mCopy[0m arm64-apple-ios.abi.json -> firebase_core.abi.json[0m
+[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mCompiling[0m flutter_web_auth_2-dummy.m[0m
+[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mCompiling[0m FlutterWebAuth2Plugin.m[0m
+[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mLinking[0m flutter_web_auth_2[0m
+[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mGenerating[0m flutter_web_auth_2.framework.dSYM[0m
+[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mExtract App Intents Metadata[0m
+[23:26:37]: ▸ [35m[[36mfirebase_core_objc[0m] [1mCompiling[0m FLTFirebasePluginRegistry.m[0m
+[23:26:37]: ▸ [35m[[36mfirebase_core_objc[0m] [1mCompiling[0m FLTFirebasePlugin.m[0m
+[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mRegisterExecutionPolicyException[0m flutter_web_auth_2.framework[0m
+[23:26:37]: ▸ [35m[[36mflutter_web_auth_2[0m] [1mTouching[0m flutter_web_auth_2.framework[0m
+[23:26:37]: ▸ [35m[[36mPods-Runner[0m] [1mCompiling[0m Pods_Runner_vers.c[0m
+[23:26:37]: ▸ [35m[[36mPods-Runner[0m] [1mCompiling[0m Pods-Runner-dummy.m[0m
+[23:26:37]: ▸ [35m[[36mPods-Runner[0m] [1mProcessing[0m Pods-Runner-Info.plist[0m
+[23:26:37]: ▸ [35m[[36mfirebase_messaging[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRVersion.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m NSError+FIRMessaging.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m me.nanopb.c[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m NSDictionary+FIRMessaging.m[0m
+[23:26:37]: ▸ [35m[[36mfirebase_messaging[0m] [1mCompiling[0m FLTFirebaseMessagingPlugin.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenStore.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenOperation.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenManager.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenInfo.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenDeleteOperation.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingSyncMessageManager.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingRmqManager.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingPubSub.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingUtilities.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTopicOperation.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenFetchOperation.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingRemoteNotificationsProxy.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingPersistentSyncMessage.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingPendingTopicsList.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingKeychain.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingLogger.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingFIDUnregisterOperation.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingFIDRegisterOperation.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingContextManagerService.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingExtensionHelper.m[0m
+[23:26:37]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> google_maps_flutter_ios_sdk9.swiftmodule[0m
+[23:26:37]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> google_maps_flutter_ios_sdk9.swiftdoc[0m
+[23:26:37]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9[0m] [1mCopy[0m arm64-apple-ios.abi.json -> google_maps_flutter_ios_sdk9.abi.json[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingConstants.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingCheckinStore.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingCheckinService.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingCheckinPreferences.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingBackupExcludedPlist.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAuthKeychain.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAuthService.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAnalytics.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAPNSInfo.m[0m
+[23:26:37]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessaging+ExtensionHelper.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessaging.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsStoredItem.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsStoredAuthToken.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsSingleOperationPromiseCache.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsStore.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsLogger.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsItem.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsItem+RegisterInstallationAPI.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsIIDTokenStore.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsIDController.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsHTTPError.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsIIDStore.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsErrorUtil.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsAuthTokenResult.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsBackoffController.m[0m
+[23:26:38]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsAPIService.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallations.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRCurrentDateProvider.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRTimestamp.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIROptions.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRHeartbeatLogger.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRLogger.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRFirebaseUserAgent.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRConfiguration.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRComponentType.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRComponentContainer.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRComponent.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRBundleUtil.m[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRAnalyticsConfiguration.m[0m
+[23:26:39]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-NSData.o[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mLinking[0m FirebaseCoreInternal.o[0m
+[23:26:39]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Environment.o[0m
+[23:26:39]: ▸ [35m[[36mPods-Runner[0m] [1mRegisterExecutionPolicyException[0m Pods_Runner.framework[0m
+[23:26:39]: ▸ [35m[[36mPods-Runner[0m] [1mTouching[0m Pods_Runner.framework[0m
+[23:26:39]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mLinking[0m GoogleUtilities-Logger.o[0m
+[23:26:39]: ▸ [35m[[36mGoogleMapsTarget[0m] [1mRegisterExecutionPolicyException[0m GoogleMapsTarget.o[0m
+[23:26:39]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mLinking[0m GoogleMapsUtilsObjC.o[0m
+[23:26:39]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Logger.o[0m
+[23:26:39]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mExtract App Intents Metadata[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mLinking[0m GoogleUtilities-UserDefaults.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mLinking[0m GoogleUtilities-Reachability.o[0m
+[23:26:40]: ▸ [35m[[36mFirebase[0m] [1mRegisterExecutionPolicyException[0m Firebase.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-UserDefaults.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Reachability.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleMapsUtilsObjC[0m] [1mRegisterExecutionPolicyException[0m GoogleMapsUtilsObjC.o[0m
+[23:26:40]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mCompiling[0m FlutterGeneratedPluginSwiftPackage.swift[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mLinking[0m GoogleUtilities-Network.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleMapsUtils[0m] [1mLinking[0m GoogleMapsUtils.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleMapsUtils[0m] [1mExtract App Intents Metadata[0m
+[23:26:40]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> FlutterGeneratedPluginSwiftPackage.swiftmodule[0m
+[23:26:40]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> FlutterGeneratedPluginSwiftPackage.swiftdoc[0m
+[23:26:40]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mCopy[0m arm64-apple-ios.abi.json -> FlutterGeneratedPluginSwiftPackage.abi.json[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Network.o[0m
+[23:26:40]: ▸ [35m[[36mFlutterFramework[0m] [1mRegisterExecutionPolicyException[0m FlutterFramework.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mLinking[0m GoogleUtilities-AppDelegateSwizzler.o[0m
+[23:26:40]: ▸ [35m[[36mFBLPromises[0m] [1mRegisterExecutionPolicyException[0m FBLPromises.o[0m
+[23:26:40]: ▸ [35m[[36msqflite_darwin[0m] [1mLinking[0m sqflite_darwin.o[0m
+[23:26:40]: ▸ [35m[[36mapp_links[0m] [1mLinking[0m app_links.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleMapsUtils[0m] [1mRegisterExecutionPolicyException[0m GoogleMapsUtils.o[0m
+[23:26:40]: ▸ [35m[[36mapp_links[0m] [1mExtract App Intents Metadata[0m
+[23:26:40]: ▸ [35m[[36msqflite_darwin[0m] [1mRegisterExecutionPolicyException[0m sqflite_darwin.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-AppDelegateSwizzler.o[0m
+[23:26:40]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9[0m] [1mLinking[0m google_maps_flutter_ios_sdk9.o[0m
+[23:26:40]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mRegisterExecutionPolicyException[0m FirebaseCoreInternal.o[0m
+[23:26:40]: ▸ [35m[[36mapp_links[0m] [1mRegisterExecutionPolicyException[0m app_links.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleDataTransport[0m] [1mLinking[0m GoogleDataTransport.o[0m
+[23:26:40]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9[0m] [1mExtract App Intents Metadata[0m
+[23:26:40]: ▸ [35m[[36mgoogle_maps_flutter_ios_sdk9[0m] [1mRegisterExecutionPolicyException[0m google_maps_flutter_ios_sdk9.o[0m
+[23:26:40]: ▸ [35m[[36mGoogleDataTransport[0m] [1mRegisterExecutionPolicyException[0m GoogleDataTransport.o[0m
+[23:26:40]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRApp.m[0m
+[23:26:40]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRSceneFinder.m[0m
+[23:26:40]: ▸ [35m[[36mFirebaseCore[0m] [1mLinking[0m FirebaseCore.o[0m
+[23:26:40]: ▸ [35m[[36mFirebaseCore[0m] [1mRegisterExecutionPolicyException[0m FirebaseCore.o[0m
+[23:26:40]: ▸ [35m[[36mFirebaseInstallations[0m] [1mLinking[0m FirebaseInstallations.o[0m
+[23:26:41]: ▸ [35m[[36mFirebaseInstallations[0m] [1mRegisterExecutionPolicyException[0m FirebaseInstallations.o[0m
+[23:26:41]: ▸ [35m[[36mFirebaseMessaging[0m] [1mLinking[0m FirebaseMessaging.o[0m
+[23:26:41]: ▸ [35m[[36mfirebase_core_objc[0m] [1mLinking[0m firebase_core_objc.o[0m
+[23:26:41]: ▸ [35m[[36mfirebase_core_objc[0m] [1mRegisterExecutionPolicyException[0m firebase_core_objc.o[0m
+[23:26:41]: ▸ [35m[[36mfirebase_core[0m] [1mLinking[0m firebase_core.o[0m
+[23:26:41]: ▸ [35m[[36mFirebaseMessaging[0m] [1mRegisterExecutionPolicyException[0m FirebaseMessaging.o[0m
+[23:26:41]: ▸ [35m[[36mfirebase_core[0m] [1mExtract App Intents Metadata[0m
+[23:26:41]: ▸ [35m[[36mfirebase_core[0m] [1mRegisterExecutionPolicyException[0m firebase_core.o[0m
+[23:26:41]: ▸ [35m[[36mfirebase_messaging[0m] [1mLinking[0m firebase_messaging.o[0m
+[23:26:41]: ▸ [35m[[36mfirebase_messaging[0m] [1mRegisterExecutionPolicyException[0m firebase_messaging.o[0m
+[23:26:41]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mLinking[0m FlutterGeneratedPluginSwiftPackage.o[0m
+[23:26:41]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mExtract App Intents Metadata[0m
+[23:26:41]: ▸ [35m[[36mFlutterGeneratedPluginSwiftPackage[0m] [1mRegisterExecutionPolicyException[0m FlutterGeneratedPluginSwiftPackage.o[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m url_launcher_ios_url_launcher_ios.bundle -> url_launcher_ios_url_launcher_ios.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mRunning script[0m [CP] Check Pods Manifest.lock[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m sqflite_darwin_sqflite_darwin.bundle -> sqflite_darwin_sqflite_darwin.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m shared_preferences_foundation_shared_preferences_foundation.bundle -> shared_preferences_foundation_shared_preferences_foundation.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m share_plus_share_plus.bundle -> share_plus_share_plus.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m nanopb_nanopb.bundle -> nanopb_nanopb.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m image_picker_ios_image_picker_ios.bundle -> image_picker_ios_image_picker_ios.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m google_maps_flutter_ios_sdk9_google_maps_flutter_ios_sdk9.bundle -> google_maps_flutter_ios_sdk9_google_maps_flutter_ios_sdk9.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m geolocator_apple_geolocator_apple.bundle -> geolocator_apple_geolocator_apple.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m geocoding_ios_geocoding_ios.bundle -> geocoding_ios_geocoding_ios.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m firebase_messaging_firebase_messaging.bundle -> firebase_messaging_firebase_messaging.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m app_links_app_links.bundle -> app_links_app_links.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m Promises_FBLPromises.bundle -> Promises_FBLPromises.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-UserDefaults.bundle -> GoogleUtilities_GoogleUtilities-UserDefaults.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Reachability.bundle -> GoogleUtilities_GoogleUtilities-Reachability.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Network.bundle -> GoogleUtilities_GoogleUtilities-Network.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-NSData.bundle -> GoogleUtilities_GoogleUtilities-NSData.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Logger.bundle -> GoogleUtilities_GoogleUtilities-Logger.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Environment.bundle -> GoogleUtilities_GoogleUtilities-Environment.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle -> GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleMaps_GoogleMapsTarget.bundle -> GoogleMaps_GoogleMapsTarget.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m GoogleDataTransport_GoogleDataTransport.bundle -> GoogleDataTransport_GoogleDataTransport.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m Firebase_FirebaseMessaging.bundle -> Firebase_FirebaseMessaging.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m Firebase_FirebaseInstallations.bundle -> Firebase_FirebaseInstallations.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m Firebase_FirebaseCoreInternal.bundle -> Firebase_FirebaseCoreInternal.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mCopy[0m Firebase_FirebaseCore.bundle -> Firebase_FirebaseCore.bundle[0m
+[23:26:41]: ▸ [35m[[36mRunner[0m] [1mRunning script[0m Run Script[0m
+[23:27:42]: ▸ [35m[[36mRunner[0m] [1mGenerate Asset Symbols[0m Assets.xcassets[0m
+[23:27:47]: ▸ [35m[[36mRunner[0m] [1mCopying[0m AppFrameworkInfo.plist[0m
+[23:27:47]: ▸ [35m[[36mRunner[0m] [1mCompiling[0m Main.storyboard[0m
+[23:27:52]: ▸ [35m[[36mRunner[0m] [1mCompiling[0m LaunchScreen.storyboard[0m
+[23:28:03]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/Runner-ahvezortocuodrdfixtaowbulvan/Build/Intermediates.noindex/ArchiveIntermediates/Runner/InstallationBuildProductsLocation/Applications/Runner.app/Assets.car (in target 'Runner' from project 'Runner')[0m
+[23:28:03]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/Runner-ahvezortocuodrdfixtaowbulvan/Build/Intermediates.noindex/ArchiveIntermediates/Runner/InstallationBuildProductsLocation/Applications/Runner.app/AppIcon60x60@2x.png (in target 'Runner' from project 'Runner')[0m
+[23:28:03]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/Runner-ahvezortocuodrdfixtaowbulvan/Build/Intermediates.noindex/ArchiveIntermediates/Runner/InstallationBuildProductsLocation/Applications/Runner.app/AppIcon76x76@2x~ipad.png (in target 'Runner' from project 'Runner')[0m
+[23:28:03]: ▸ [35m[[36mRunner[0m] [1mProcessing[0m Info.plist[0m
+[23:28:03]: ▸ [35m[[36mRunner[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> Runner.swiftmodule[0m
+[23:28:03]: ▸ [35m[[36mRunner[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> Runner.swiftdoc[0m
+[23:28:03]: ▸ [35m[[36mRunner[0m] [1mCopy[0m arm64-apple-ios.abi.json -> Runner.abi.json[0m
+[23:28:04]: ▸ [35m[[36mRunner[0m] [1mCompiling[0m Runner_vers.c[0m
+[23:28:07]: ▸ [35m[[36mRunner[0m] [1mCompiling[0m GeneratedPluginRegistrant.m[0m
+[23:28:07]: ▸ [35m[[36mRunner[0m] [1mLinking[0m Runner[0m
+[23:28:09]: ▸ [35m[[36mRunner[0m] [1mRunning script[0m Thin Binary[0m
+[23:28:10]: ▸ [35m[[36mRunner[0m] [1mGenerating[0m Runner.app.dSYM[0m
+[23:28:12]: ▸ [35m[[36mRunner[0m] [1mRunning script[0m [CP] Embed Pods Frameworks[0m
+[23:28:12]: ▸ [35m[[36mRunner[0m] [1mExtract App Intents Metadata[0m
+[23:28:12]: ▸ [35m[1mSigning[0m Runner.app (in target 'Runner' from project 'Runner')[0m
+[23:28:12]: ▸ [35m[[36mRunner[0m] [1mRegisterExecutionPolicyException[0m Runner.app[0m
+[23:28:12]: ▸ [35m[[36mRunner[0m] [1mValidate[0m Runner.app[0m
+[23:28:12]: ▸ [35m[[36mRunner[0m] [1mTouching[0m Runner.app[0m
+[23:28:12]: ▸ [35m[36;1mnote: [0mRun script build phase 'Run Script' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')[0m
+[23:28:12]: ▸ [35m[36;1mnote: [0mRun script build phase 'Thin Binary' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')[0m
+[23:28:13]: ▸ [35m[32;1mArchive Succeeded[0m
+[23:28:13]: [33mGenerated plist file with the following values:[0m
+[23:28:13]: ▸ [35m-----------------------------------------[0m
+[23:28:13]: ▸ [35m{[0m
+[23:28:13]: ▸ [35m  "provisioningProfiles": {[0m
+[23:28:13]: ▸ [35m    "sa.almubarky.fenaa": "match AppStore sa.almubarky.fenaa 1796945011"[0m
+[23:28:13]: ▸ [35m  },[0m
+[23:28:13]: ▸ [35m  "method": "app-store",[0m
+[23:28:13]: ▸ [35m  "signingStyle": "manual"[0m
+[23:28:13]: ▸ [35m}[0m
+[23:28:13]: ▸ [35m-----------------------------------------[0m
+[23:28:13]: [36m$ /usr/bin/xcrun /Users/runner/hostedtoolcache/Ruby/3.3.14/arm64/lib/ruby/gems/3.3.0/gems/fastlane-2.242.0/gym/lib/assets/wrap_xcodebuild/xcbuild-safe.sh -exportArchive -exportOptionsPlist /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gym_config20261210-30233-ld3xlg.plist -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-12-10/Runner\ 2026-12-10\ 23.25.10.xcarchive -exportPath /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gym_output20261210-30233-4o5p3x [0m
+[23:28:24]: Compressing 6 dSYM(s)
+[23:28:24]: [36m$ cd /Users/runner/Library/Developer/Xcode/Archives/2026-12-10/Runner\ 2026-12-10\ 23.25.10.xcarchive/dSYMs && zip -r /Users/runner/work/fanaa/fanaa/app/ios/Runner.app.dSYM.zip *.dSYM[0m
+[23:28:24]: ▸ [35m  adding: App.framework.dSYM/ (stored 0%)[0m
+[23:28:24]: ▸ [35m  adding: App.framework.dSYM/Contents/ (stored 0%)[0m
+[23:28:24]: ▸ [35m  adding: App.framework.dSYM/Contents/Resources/ (stored 0%)[0m
+[23:28:24]: ▸ [35m  adding: App.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: App.framework.dSYM/Contents/Resources/DWARF/App (deflated 72%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/Resources/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/Resources/Relocations/aarch64/flutter_web_auth_2.yml (deflated 84%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/Resources/DWARF/flutter_web_auth_2 (deflated 60%)[0m
+[23:28:25]: ▸ [35m  adding: flutter_web_auth_2.framework.dSYM/Contents/Info.plist (deflated 51%)[0m
+[23:28:25]: ▸ [35m  adding: Flutter.framework.dSYM/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/Resources/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[23:28:25]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/Resources/Relocations/aarch64/Flutter.yml (deflated 23%)[0m
+[23:28:25]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/Resources/DWARF/Flutter (deflated 75%)[0m
+[23:28:29]: ▸ [35m  adding: Flutter.framework.dSYM/Contents/Info.plist (deflated 53%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/Resources/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/Resources/Relocations/aarch64/objective_c.yml (deflated 86%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/Resources/DWARF/objective_c (deflated 74%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework 1.dSYM/Contents/Info.plist (deflated 52%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/Resources/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/Resources/Relocations/aarch64/objective_c.yml (deflated 86%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/Resources/DWARF/objective_c (deflated 74%)[0m
+[23:28:29]: ▸ [35m  adding: objective_c.framework.dSYM/Contents/Info.plist (deflated 52%)[0m
+[23:28:29]: ▸ [35m  adding: Runner.app.dSYM/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: Runner.app.dSYM/Contents/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: Runner.app.dSYM/Contents/Resources/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: Runner.app.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: Runner.app.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
+[23:28:29]: ▸ [35m  adding: Runner.app.dSYM/Contents/Resources/Relocations/aarch64/Runner.yml (deflated 87%)[0m
+[23:28:29]: ▸ [35m  adding: Runner.app.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
+[23:28:30]: ▸ [35m  adding: Runner.app.dSYM/Contents/Resources/DWARF/Runner (deflated 69%)[0m
+[23:28:30]: ▸ [35m  adding: Runner.app.dSYM/Contents/Info.plist (deflated 52%)[0m
 
-==================== Xcode ====================
-Xcode 26.6
-Build version 17F113
+[23:28:30]: [32mSuccessfully exported and compressed dSYM file[0m
+[23:28:30]: [32mSuccessfully exported and signed the ipa file:[0m
+[23:28:30]: /Users/runner/work/fanaa/fanaa/app/ios/Runner.ipa
+[23:28:30]: [32m----------------------------------[0m
+[23:28:30]: [32m--- Step: upload_to_testflight ---[0m
+[23:28:30]: [32m----------------------------------[0m
+[23:28:30]: Creating authorization token for App Store Connect API
+[23:28:30]: [32mReady to upload new build to TestFlight (App: 6821891019)...[0m
+[23:28:30]: Going to upload updated app to App Store Connect
+[23:28:30]: [32mThis might take a few minutes. Please don't interrupt the script.[0m
+[23:30:02]: [32m--------------------------------------------------------------------[0m
+[23:30:02]: [32mSuccessfully uploaded package to App Store Connect. It might take a few minutes until it's visible online.[0m
+[23:30:02]: [32m--------------------------------------------------------------------[0m
+[23:30:02]: [32mSuccessfully uploaded the new binary to App Store Connect[0m
+[23:30:02]: [33m`skip_waiting_for_build_processing` used and `changelog` supplied - will wait until build appears on App Store Connect, update the changelog and then skip the rest of the remaining of the processing steps.[0m
+[23:30:02]: Waiting for processing on... app_id: 6821891019, app_version: 0.1.0, build_version: 139, platform: IOS
+[23:30:03]: [33mRead more information on why this build isn't showing up yet - https://github.com/fastlane/fastlane/issues/14997[0m
+[23:30:03]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[23:30:34]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[23:31:05]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[23:31:35]: Waiting for the build to show up in the build list - this may take a few minutes (check your email for processing issues if this continues)
+[23:32:07]: [32mSuccessfully finished processing the build 0.1.0 - 139 for IOS[0m
+[23:32:07]: [32mSuccessfully set the changelog for build[0m
+[23:32:07]: [33mUsing App Store Connect's default for notifying external testers (which is true) - set `notify_external_testers` for full control[0m
 
-==================== الأسرار ====================
-✅ MATCH_GIT_TOKEN
-✅ MATCH_PASSWORD
-✅ APP_STORE_CONNECT_KEY_ID
-✅ APP_STORE_CONNECT_ISSUER_ID
-✅ APP_STORE_CONNECT_KEY
-share-certs: 200
++---------------------------------------------------+
+|                 [32mfastlane summary[0m                  |
++------+------------------------------+-------------+
+| Step | Action                       | Time (in s) |
++------+------------------------------+-------------+
+| 1    | default_platform             | 0           |
+| 2    | setup_ci                     | 0           |
+| 3    | app_store_connect_api_key    | 0           |
+| 4    | match                        | 9           |
+| 5    | update_code_signing_settings | 0           |
+| 6    | increment_build_number       | 1           |
+| 7    | build_app                    | 294         |
+| 8    | upload_to_testflight         | 217         |
++------+------------------------------+-------------+
 
-==================== fastlane + تجهيز حساب Apple ====================
-[22:55:45]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
-[22:55:45]: fastlane 2.242.0 (Ruby 3.3.14, gem)
-[22:55:46]: [32m------------------------------[0m
-[22:55:46]: [32m--- Step: default_platform ---[0m
-[22:55:46]: [32m------------------------------[0m
-[22:55:46]: [32mDriving the lane 'ios prepare' 🚀[0m
-[22:55:46]: [32m---------------------------------------[0m
-[22:55:46]: [32m--- Step: app_store_connect_api_key ---[0m
-[22:55:46]: [32m---------------------------------------[0m
-+--------------------------------+
-|          [33mLane Context[0m          |
-+------------------+-------------+
-| DEFAULT_PLATFORM | ios         |
-| PLATFORM_NAME    | ios         |
-| LANE_NAME        | ios prepare |
-+------------------+-------------+
-[23:00:48]: [31mCalled from Fastfile at line 21[0m
-[23:00:48]: [31m```[0m
-[23:00:48]: [31m    19:	    fenaa_api_key[0m
-[23:00:48]: [31m    20:	[0m
-[23:00:48]: [31m => 21:	    bid = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)[0m
-[23:00:48]: [31m    22:	    if bid[0m
-[23:00:48]: [31m    23:	      UI.success("✅ معرّف التطبيق مسجّل: #{BUNDLE_ID}")[0m
-[23:00:48]: [31m```[0m
+[23:32:07]: [32mfastlane.tools just saved you 9 minutes! 🎉[0m
 
-+------------------------------------------------+
-|                [32mfastlane summary[0m                |
-+------+---------------------------+-------------+
-| Step | Action                    | Time (in s) |
-+------+---------------------------+-------------+
-| 1    | default_platform          | 0           |
-| 2    | app_store_connect_api_key | 0           |
-+------+---------------------------+-------------+
-
-[23:00:48]: [31mfastlane finished with errors[0m
-
-Looking for related GitHub issues on fastlane/fastlane...
-
-➡️  [33mFastlane getting "The request could not be completed because: Server error got 500" error for iOS Apps[0m
-    https://github.com/fastlane/fastlane/issues/21199 [[31mopen[0m] 33 💬
-    21 May 2025
-
-➡️  [33mbeta_pa path is relative to the fastlane directory, not the project directory[0m
-    https://github.com/fastlane/fastlane/issues/500 [[32mclosed[0m] 4 💬
-    22 Sep 2016
-
-➡️  [33m"Authentication credentials are missing or invalid" during TestFlight upload without any change[0m
-    https://github.com/fastlane/fastlane/issues/29803 [[31mopen[0m] 16 💬
-    19 Jun 2026
-
-and 39 more at: https://github.com/fastlane/fastlane/search?q=The%20request%20could%20not%20be%20completed%20because%3A%0A%09Server%20error%20got%20500&type=Issues&utf8=✓
-
-🔗  You can ⌘ + double-click on links to open them directly in your browser.
-[31m
-[!] The request could not be completed because:
-	Server error got 500[0m
+==================== ✅ اكتمل — النسخة مرفوعة إلى TestFlight (رقم 139) ====================
 
 ==================== أخطاء xcodebuild ====================
+11260:PhaseScriptExecution [CP]\ Check\ Pods\ Manifest.lock /Users/runner/Library/Developer/Xcode/DerivedData/Runner-ahvezortocuodrdfixtaowbulvan/Build/Intermediates.noindex/ArchiveIntermediates/Runner/IntermediateBuildFilesPath/Runner.build/Release-iphoneos/Runner.build/Script-2BA93423C52F27E23A0CF91B.sh (in target 'Runner' from project 'Runner')
+11360:PhaseScriptExecution Run\ Script /Users/runner/Library/Developer/Xcode/DerivedData/Runner-ahvezortocuodrdfixtaowbulvan/Build/Intermediates.noindex/ArchiveIntermediates/Runner/IntermediateBuildFilesPath/Runner.build/Release-iphoneos/Runner.build/Script-9740EEB61CF901F6004384FC.sh (in target 'Runner' from project 'Runner')
+12485:PhaseScriptExecution Thin\ Binary /Users/runner/Library/Developer/Xcode/DerivedData/Runner-ahvezortocuodrdfixtaowbulvan/Build/Intermediates.noindex/ArchiveIntermediates/Runner/IntermediateBuildFilesPath/Runner.build/Release-iphoneos/Runner.build/Script-3B06AD1E1E4923F5004D2608.sh (in target 'Runner' from project 'Runner')
+13120:PhaseScriptExecution [CP]\ Embed\ Pods\ Frameworks /Users/runner/Library/Developer/Xcode/DerivedData/Runner-ahvezortocuodrdfixtaowbulvan/Build/Intermediates.noindex/ArchiveIntermediates/Runner/IntermediateBuildFilesPath/Runner.build/Release-iphoneos/Runner.build/Script-F7B85E3E2A571BA3786ACDF3.sh (in target 'Runner' from project 'Runner')
