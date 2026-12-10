@@ -1,7 +1,7 @@
 status: failure
 run: 38 (48664067722)
 commit: e5b4139fe12d37e1a6ca5ab7d5aee1db04f0a00b
-Thu Dec 10 22:47:58 UTC 2026
+Thu Dec 10 23:00:50 UTC 2026
 
 ==================== الأخطاء المباشرة ====================
 69:[!] The request could not be completed because:
@@ -21,15 +21,15 @@ Build version 17F113
 share-certs: 200
 
 ==================== fastlane + تجهيز حساب Apple ====================
-[22:42:54]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
-[22:42:54]: fastlane 2.242.0 (Ruby 3.3.14, gem)
-[22:42:54]: [32m------------------------------[0m
-[22:42:54]: [32m--- Step: default_platform ---[0m
-[22:42:54]: [32m------------------------------[0m
-[22:42:54]: [32mDriving the lane 'ios prepare' 🚀[0m
-[22:42:54]: [32m---------------------------------------[0m
-[22:42:54]: [32m--- Step: app_store_connect_api_key ---[0m
-[22:42:54]: [32m---------------------------------------[0m
+[22:55:45]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
+[22:55:45]: fastlane 2.242.0 (Ruby 3.3.14, gem)
+[22:55:46]: [32m------------------------------[0m
+[22:55:46]: [32m--- Step: default_platform ---[0m
+[22:55:46]: [32m------------------------------[0m
+[22:55:46]: [32mDriving the lane 'ios prepare' 🚀[0m
+[22:55:46]: [32m---------------------------------------[0m
+[22:55:46]: [32m--- Step: app_store_connect_api_key ---[0m
+[22:55:46]: [32m---------------------------------------[0m
 +--------------------------------+
 |          [33mLane Context[0m          |
 +------------------+-------------+
@@ -37,14 +37,14 @@ share-certs: 200
 | PLATFORM_NAME    | ios         |
 | LANE_NAME        | ios prepare |
 +------------------+-------------+
-[22:47:55]: [31mCalled from Fastfile at line 21[0m
-[22:47:55]: [31m```[0m
-[22:47:55]: [31m    19:	    fenaa_api_key[0m
-[22:47:55]: [31m    20:	[0m
-[22:47:55]: [31m => 21:	    bid = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)[0m
-[22:47:55]: [31m    22:	    if bid[0m
-[22:47:55]: [31m    23:	      UI.success("✅ معرّف التطبيق مسجّل: #{BUNDLE_ID}")[0m
-[22:47:55]: [31m```[0m
+[23:00:48]: [31mCalled from Fastfile at line 21[0m
+[23:00:48]: [31m```[0m
+[23:00:48]: [31m    19:	    fenaa_api_key[0m
+[23:00:48]: [31m    20:	[0m
+[23:00:48]: [31m => 21:	    bid = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)[0m
+[23:00:48]: [31m    22:	    if bid[0m
+[23:00:48]: [31m    23:	      UI.success("✅ معرّف التطبيق مسجّل: #{BUNDLE_ID}")[0m
+[23:00:48]: [31m```[0m
 
 +------------------------------------------------+
 |                [32mfastlane summary[0m                |
@@ -55,7 +55,7 @@ share-certs: 200
 | 2    | app_store_connect_api_key | 0           |
 +------+---------------------------+-------------+
 
-[22:47:55]: [31mfastlane finished with errors[0m
+[23:00:48]: [31mfastlane finished with errors[0m
 
 Looking for related GitHub issues on fastlane/fastlane...
 
