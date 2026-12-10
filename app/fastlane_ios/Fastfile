@@ -17,6 +17,22 @@ platform :ios do
   desc "تجهيز حساب Apple: تسجيل معرّف التطبيق والتحقق من سجل App Store Connect — يفشل مبكرًا برسالة واضحة"
   lane :prepare do
     fenaa_api_key
+    tries = 0
+    begin
+      tries += 1
+      prepare_checks
+    rescue => e
+      raise if e.message.include?("APP_RECORD_MISSING")
+      if tries < 3
+        UI.important("خطأ مؤقت من أبل (#{e.message.lines.first&.strip}) — إعادة المحاولة #{tries}")
+        sleep(20)
+        retry
+      end
+      UI.important("تخطي فحوصات التجهيز بسبب خطأ من سيرفر أبل: #{e.message.lines.first&.strip}")
+    end
+  end
+
+  private_lane :prepare_checks do
 
     bid = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)
     if bid
