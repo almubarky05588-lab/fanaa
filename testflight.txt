@@ -1,11 +1,10 @@
 status: failure
-run: 37 (48661744530)
-commit: a936e13310c5afe6daaf563b2a49ef3df9c52e64
-Thu Dec 10 22:28:31 UTC 2026
+run: 38 (48664067722)
+commit: e5b4139fe12d37e1a6ca5ab7d5aee1db04f0a00b
+Thu Dec 10 22:47:58 UTC 2026
 
 ==================== الأخطاء المباشرة ====================
-117:[!] CocoaPods did not set the base configuration of your project because your project already has a custom config set. In order for CocoaPods integration to work at all, please either set the base configurations of the target `Runner` to `Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig` or include the `Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig` in your build configuration (`Flutter/Release.xcconfig`).
-255:[!] To reset the certificates of your Apple account, you can use the `fastlane match nuke` feature, more information on https://docs.fastlane.tools/actions/match/[0m
+69:[!] The request could not be completed because:
 
 ==================== آخر السجل ====================
 
@@ -22,18 +21,30 @@ Build version 17F113
 share-certs: 200
 
 ==================== fastlane + تجهيز حساب Apple ====================
-[22:25:17]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
-[22:25:17]: fastlane 2.242.0 (Ruby 3.3.14, gem)
-[22:25:18]: [32m------------------------------[0m
-[22:25:18]: [32m--- Step: default_platform ---[0m
-[22:25:18]: [32m------------------------------[0m
-[22:25:18]: [32mDriving the lane 'ios prepare' 🚀[0m
-[22:25:18]: [32m---------------------------------------[0m
-[22:25:18]: [32m--- Step: app_store_connect_api_key ---[0m
-[22:25:18]: [32m---------------------------------------[0m
-[22:25:18]: [32m✅ معرّف التطبيق مسجّل: sa.almubarky.fenaa[0m
-[22:25:18]: [32m✅ Associated Domains مفعّلة[0m
-[22:25:18]: [32m✅ سجل التطبيق موجود في App Store Connect: فِناء[0m
+[22:42:54]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
+[22:42:54]: fastlane 2.242.0 (Ruby 3.3.14, gem)
+[22:42:54]: [32m------------------------------[0m
+[22:42:54]: [32m--- Step: default_platform ---[0m
+[22:42:54]: [32m------------------------------[0m
+[22:42:54]: [32mDriving the lane 'ios prepare' 🚀[0m
+[22:42:54]: [32m---------------------------------------[0m
+[22:42:54]: [32m--- Step: app_store_connect_api_key ---[0m
+[22:42:54]: [32m---------------------------------------[0m
++--------------------------------+
+|          [33mLane Context[0m          |
++------------------+-------------+
+| DEFAULT_PLATFORM | ios         |
+| PLATFORM_NAME    | ios         |
+| LANE_NAME        | ios prepare |
++------------------+-------------+
+[22:47:55]: [31mCalled from Fastfile at line 21[0m
+[22:47:55]: [31m```[0m
+[22:47:55]: [31m    19:	    fenaa_api_key[0m
+[22:47:55]: [31m    20:	[0m
+[22:47:55]: [31m => 21:	    bid = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)[0m
+[22:47:55]: [31m    22:	    if bid[0m
+[22:47:55]: [31m    23:	      UI.success("✅ معرّف التطبيق مسجّل: #{BUNDLE_ID}")[0m
+[22:47:55]: [31m```[0m
 
 +------------------------------------------------+
 |                [32mfastlane summary[0m                |
@@ -44,224 +55,27 @@ share-certs: 200
 | 2    | app_store_connect_api_key | 0           |
 +------+---------------------------+-------------+
 
-[22:25:18]: [32mfastlane.tools finished successfully 🎉[0m
+[22:47:55]: [31mfastlane finished with errors[0m
 
-==================== Flutter ====================
-Flutter 3.50.2 • channel stable • https://github.com/flutter/flutter.git
-Framework • revision 7ba05ddf9b (6 days ago) • 2026-12-04 15:16:04 -0800
-Engine • hash 30b324ad2b91dcbebcffcb12b29235730e06170e (revision 243fd89367) (8 days ago) • 2026-12-02 22:13:26.000Z
-Tools • Dart 3.14.2 • DevTools 2.61.0
+Looking for related GitHub issues on fastlane/fastlane...
 
-==================== مشروع iOS ====================
+➡️  [33mFastlane getting "The request could not be completed because: Server error got 500" error for iOS Apps[0m
+    https://github.com/fastlane/fastlane/issues/21199 [[31mopen[0m] 33 💬
+    21 May 2025
 
-Your application code is in ./lib/main.dart.
+➡️  [33mbeta_pa path is relative to the fastlane directory, not the project directory[0m
+    https://github.com/fastlane/fastlane/issues/500 [[32mclosed[0m] 4 💬
+    22 Sep 2016
 
-Flutter
-Podfile
-Runner
-Runner.xcodeproj
-Runner.xcworkspace
-RunnerTests
+➡️  [33m"Authentication credentials are missing or invalid" during TestFlight upload without any change[0m
+    https://github.com/fastlane/fastlane/issues/29803 [[31mopen[0m] 16 💬
+    19 Jun 2026
 
-==================== تحويلات الكود (codemods) ====================
-لا توجد تحويلات معلّقة
+and 39 more at: https://github.com/fastlane/fastlane/search?q=The%20request%20could%20not%20be%20completed%20because%3A%0A%09Server%20error%20got%20500&type=Issues&utf8=✓
 
-==================== رقم البناء ====================
-version: 0.1.0+137
-
-==================== الأيقونة والحزم ====================
-✅ app_icon.png من logo.svg
-✅ icons written to assets/brand
-Got dependencies!
-32 packages have newer versions incompatible with dependency constraints.
-Try `flutter pub outdated` for more information.
-No platform provided
-
-✓ Successfully generated launcher icons
-
-==================== تحليل الكود ====================
-warning • A value for optional parameter 'color' isn't ever given. Try removing the unused parameter • lib/core/widgets/fn_logo.dart:26:22 • unused_element_parameter
-warning • Unused import: '../../core/theme/tokens.dart'. Try removing the import directive • lib/features/auth/splash_screen.dart:6:8 • unused_import
-warning • The value of 'refresh' should be used. Try using the result by invoking a member, passing it to a function, or returning it from this function • lib/features/merchant/setup/merchant_setup_screen.dart:84:17 • unused_result
-82 issues found. (ran in 21.6s)
-
-==================== تهيئة iOS ====================
-Warning: Building for device with codesigning disabled. You will have to manually codesign before deploying to device.
-Xcode is fetching Swift Package Manager dependencies. This may take several minutes...
-  Fetching from https://github.com/googlemaps/google-maps-ios-utils...     
-  Fetching from https://github.com/googlemaps/ios-maps-sdk...     
-  Fetching from https://github.com/firebase/firebase-ios-sdk...     
-  Fetching from https://github.com/google/interop-ios-for-google-sdks.git...     
-  Fetching from https://github.com/google/app-check.git...      
-  Fetching from https://github.com/google/grpc-binary.git...     
-  Fetching from https://github.com/firebase/leveldb.git...      
-  Fetching from https://github.com/firebase/nanopb.git...       
-  Fetching from https://github.com/google/abseil-cpp-binary.git...     
-  Fetching from https://github.com/google/GoogleUtilities.git...     
-  Fetching from https://github.com/google/gtm-session-fetcher.git...     
-  Fetching from https://github.com/google/GoogleDataTransport.git...     
-  Fetching from https://github.com/google/GoogleAppMeasurement.git...     
-  Fetching from https://github.com/google/promises.git...       
-  Fetching from https://github.com/googleads/google-ads-on-device-conversion-ios-sdk...     
-Building sa.almubarky.fenaa for device (ios-release)...
-The following plugins do not support Swift Package Manager for ios:
-  - flutter_web_auth_2
-This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
-Running pod install...                                           1,741ms
-
-==================== الأذونات والخرائط ====================
-✅ Info.plist
-✅ AppDelegate.swift
-✅ Podfile
-✅ project.pbxproj (iPhone only)
-✅ entitlements (3 configs)
-
-==================== Pods ====================
-Updating local specs repositories
-Analyzing dependencies
-Downloading dependencies
-Generating Pods project
-Integrating client project
-Pod installation complete! There are 2 dependencies from the Podfile and 2 total pods installed.
-
-[!] CocoaPods did not set the base configuration of your project because your project already has a custom config set. In order for CocoaPods integration to work at all, please either set the base configurations of the target `Runner` to `Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig` or include the `Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig` in your build configuration (`Flutter/Release.xcconfig`).
-
-==================== البناء والرفع ====================
-[22:28:25]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
-[22:28:25]: fastlane 2.242.0 (Ruby 3.3.14, gem)
-[22:28:27]: [32m------------------------------[0m
-[22:28:27]: [32m--- Step: default_platform ---[0m
-[22:28:27]: [32m------------------------------[0m
-[22:28:27]: [32mDriving the lane 'ios beta' 🚀[0m
-[22:28:27]: [32m----------------------[0m
-[22:28:27]: [32m--- Step: setup_ci ---[0m
-[22:28:27]: [32m----------------------[0m
-[22:28:27]: Creating temporary keychain: "fastlane_tmp_keychain".
-[22:28:27]: [33mFound keychain '/Users/runner/Library/Keychains/fastlane_tmp_keychain-db' in list-keychains, adding to search list skipped[0m
-[22:28:27]: Enabling match readonly mode.
-[22:28:27]: [32m---------------------------------------[0m
-[22:28:27]: [32m--- Step: app_store_connect_api_key ---[0m
-[22:28:27]: [32m---------------------------------------[0m
-[22:28:27]: [32m-------------------[0m
-[22:28:27]: [32m--- Step: match ---[0m
-[22:28:27]: [32m-------------------[0m
-[22:28:27]: [32mSuccessfully loaded '/Users/runner/work/fanaa/fanaa/app/ios/fastlane/Matchfile' 📄[0m
-
-+--------------------------------------------------------------------+
-|            Detected Values from './fastlane/Matchfile'             |
-+----------------+---------------------------------------------------+
-| git_url        | https://github.com/almubarky05588-lab/share-certs |
-| storage_mode   | git                                               |
-| git_branch     | fenaa                                             |
-| type           | appstore                                          |
-| app_identifier | ["sa.almubarky.fenaa"]                            |
-| team_id        | 5V6TC85KRL                                        |
-| readonly       | false                                             |
-+----------------+---------------------------------------------------+
-
-
-+--------------------------------------------------------------------------------------------+
-|                                 [32mSummary for match 2.242.0[0m                                  |
-+----------------------------------------+---------------------------------------------------+
-| type                                   | appstore                                          |
-| api_key                                | API_KEY_REDACTED                                  |
-| readonly                               | false                                             |
-| generate_apple_certs                   | true                                              |
-| skip_provisioning_profiles             | false                                             |
-| app_identifier                         | ["sa.almubarky.fenaa"]                            |
-| team_id                                | 5V6TC85KRL                                        |
-| storage_mode                           | git                                               |
-| git_url                                | https://github.com/almubarky05588-lab/share-certs |
-| git_branch                             | fenaa                                             |
-| shallow_clone                          | false                                             |
-| clone_branch_directly                  | false                                             |
-| git_basic_authorization                | GIT_BASIC_AUTHORIZATION_REDACTED                  |
-| skip_google_cloud_account_confirmation | false                                             |
-| s3_skip_encryption                     | false                                             |
-| gitlab_host                            | https://gitlab.com                                |
-| keychain_name                          | fastlane_tmp_keychain                             |
-| force                                  | false                                             |
-| force_for_new_devices                  | false                                             |
-| include_mac_in_profiles                | false                                             |
-| include_all_certificates               | false                                             |
-| force_for_new_certificates             | false                                             |
-| renew_expired_certs                    | false                                             |
-| skip_confirmation                      | false                                             |
-| safe_remove_certs                      | false                                             |
-| skip_docs                              | false                                             |
-| platform                               | ios                                               |
-| derive_catalyst_app_identifier         | false                                             |
-| fail_on_name_taken                     | false                                             |
-| skip_certificate_matching              | false                                             |
-| skip_set_partition_list                | false                                             |
-| force_legacy_encryption                | false                                             |
-| offline_profile                        | false                                             |
-| verbose                                | false                                             |
-+----------------------------------------+---------------------------------------------------+
-
-[22:28:27]: Cloning remote git repo...
-[22:28:27]: If cloning the repo takes too long, you can use the `clone_branch_directly` option in match.
-[22:28:28]: Checking out branch fenaa...
-[22:28:28]: [32m🔓  Successfully decrypted certificates repo[0m
-[22:28:28]: Verifying that the certificate and profile are still valid on the Dev Portal...
-[22:28:28]: Creating authorization token for App Store Connect API
-[22:28:28]: Installing certificate...
-[22:28:30]: [31mThere are no local code signing identities found.
-You can run `security find-identity -v -p codesigning /Users/runner/Library/Keychains/fastlane_tmp_keychain-db` to get this output.
-This Stack Overflow thread has more information: https://stackoverflow.com/q/35390072/774.
-(Check in Keychain Access for an expired WWDR certificate: https://stackoverflow.com/a/35409835/774 has more info.)[0m
-[22:28:30]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
-[22:28:30]: [31msecurity: SecItemCopyMatching: The specified item could not be found in the keychain.[0m
-[22:28:30]: Setting key partition list... (this can take a minute if there are a lot of keys installed)
-
-+-----------------------------------------------------------------------------------------------------------------+
-|                                              [32mInstalled Certificate[0m                                              |
-+-------------------+---------------------------------------------------------------------------------------------+
-| User ID           | 5V6TC85KRL                                                                                  |
-| Common Name       | Apple Distribution: SHARE FOR COMMUNICATION AND INFORMATION TECHNOLOGY COMPANY (5V6TC85KRL) |
-| Organisation Unit | 5V6TC85KRL                                                                                  |
-| Organisation      | SHARE FOR COMMUNICATION AND INFORMATION TECHNOLOGY COMPANY                                  |
-| Country           | US                                                                                          |
-| Start Datetime    | 2026-10-12 09:55:41 UTC                                                                     |
-| End Datetime      | 2027-10-12 09:55:40 UTC                                                                     |
-+-------------------+---------------------------------------------------------------------------------------------+
-
-[22:28:30]: [31mCertificate '4AHLHJJ222' (stored in your storage) is not available on the Developer Portal[0m
-[22:28:30]: [31mfor the user [0m
-[22:28:30]: [31mMake sure to use the same user and team every time you run 'match' for this[0m
-[22:28:30]: [31mGit repository. This might be caused by revoking the certificate on the Dev Portal[0m
-[22:28:30]: [31mIf missing certificate is a Developer ID Installer, you may need to auth with Apple ID instead of App Store API Key[0m
-+-------------------------------------------------------------------------------+
-|                                 [33mLane Context[0m                                  |
-+---------------------------+---------------------------------------------------+
-| DEFAULT_PLATFORM          | ios                                               |
-| PLATFORM_NAME             | ios                                               |
-| LANE_NAME                 | ios beta                                          |
-| KEYCHAIN_PATH             | ~/Library/Keychains/fastlane_tmp_keychain         |
-| ORIGINAL_DEFAULT_KEYCHAIN | /Users/runner/Library/Keychains/login.keychain-db |
-+---------------------------+---------------------------------------------------+
-[22:28:30]: [31mCalled from Fastfile at line 61[0m
-[22:28:30]: [31m```[0m
-[22:28:30]: [31m    59:	    api_key = fenaa_api_key[0m
-[22:28:30]: [31m    60:	[0m
-[22:28:30]: [31m => 61:	    match(type: "appstore", api_key: api_key, readonly: false)[0m
-[22:28:30]: [31m    62:	    # ملف تزويد قديم بلا صلاحية الروابط؟ نعيد توليده مرة واحدة[0m
-[22:28:30]: [31m    63:	    path = ENV["sigh_#{BUNDLE_ID}_appstore_profile-path"][0m
-[22:28:30]: [31m```[0m
-
-+------------------------------------------------+
-|                [32mfastlane summary[0m                |
-+------+---------------------------+-------------+
-| Step | Action                    | Time (in s) |
-+------+---------------------------+-------------+
-| 1    | default_platform          | 0           |
-| 2    | setup_ci                  | 0           |
-| 3    | app_store_connect_api_key | 0           |
-| 💥   | [31mmatch[0m                     | 3           |
-+------+---------------------------+-------------+
-
-[22:28:30]: [31mfastlane finished with errors[0m
+🔗  You can ⌘ + double-click on links to open them directly in your browser.
 [31m
-[!] To reset the certificates of your Apple account, you can use the `fastlane match nuke` feature, more information on https://docs.fastlane.tools/actions/match/[0m
+[!] The request could not be completed because:
+	Server error got 500[0m
 
 ==================== أخطاء xcodebuild ====================
