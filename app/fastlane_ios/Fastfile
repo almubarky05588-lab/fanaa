@@ -33,6 +33,11 @@ platform :ios do
     # روابط المشاركة (Universal Links) تحتاج قدرة Associated Domains على معرّف التطبيق
     bid ||= Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)
     ad = Spaceship::ConnectAPI::BundleIdCapability::Type::ASSOCIATED_DOMAINS
+    pn = Spaceship::ConnectAPI::BundleIdCapability::Type::PUSH_NOTIFICATIONS
+    unless bid.get_capabilities.map(&:capability_type).include?(pn)
+      bid.create_capability(pn)
+      UI.success("✅ فُعّلت Push Notifications الآن")
+    end
     if bid.get_capabilities.map(&:capability_type).include?(ad)
       UI.success("✅ Associated Domains مفعّلة")
     else
@@ -56,8 +61,9 @@ platform :ios do
     match(type: "appstore", api_key: api_key, readonly: false)
     # ملف تزويد قديم بلا صلاحية الروابط؟ نعيد توليده مرة واحدة
     path = ENV["sigh_#{BUNDLE_ID}_appstore_profile-path"]
-    unless path && File.exist?(path) && File.binread(path).include?("com.apple.developer.associated-domains")
-      UI.important("ملف التزويد لا يحتوي Associated Domains — إعادة توليد")
+    prof = path && File.exist?(path) ? File.binread(path) : ""
+    unless prof.include?("com.apple.developer.associated-domains") && prof.include?("aps-environment")
+      UI.important("ملف التزويد لا يحتوي Associated Domains أو الإشعارات — إعادة توليد")
       match(type: "appstore", api_key: api_key, readonly: false, force: true)
     end
     profile_name = ENV["sigh_#{BUNDLE_ID}_appstore_profile-name"]

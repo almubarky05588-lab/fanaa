@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/supabase/supabase_client.dart';
 import '../../core/utils/format.dart';
 import '../models/profile.dart';
+import '../../core/push/push_service.dart';
 
 /// حسابات التجربة — تدخل بالرمز 1234 بدون رسالة (للاختبار ومراجعة Apple).
 /// تُحذف قبل الإطلاق التجاري أو بعد ربط مزوّد SMS.
@@ -66,7 +67,11 @@ class AuthRepo {
     await _c.from('profiles').update({'full_name': name}).eq('id', uid);
   }
 
-  Future<void> signOut() => _c.auth.signOut();
+  Future<void> signOut() async {
+    // افصل جهاز الإشعارات عن الحساب قبل الخروج
+    await PushService.detach();
+    await _c.auth.signOut();
+  }
 }
 
 final authRepoProvider = Provider((ref) => AuthRepo(ref.watch(supabaseProvider)));

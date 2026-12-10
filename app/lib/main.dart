@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/config/env.dart';
 import 'core/i18n/i18n.dart';
+import 'core/push/push_service.dart';
 
 Future<void> main() async {
   runZonedGuarded(() async {
@@ -39,6 +40,8 @@ Future<void> main() async {
       runApp(_StartupError(problems.join('\n')));
       return;
     }
+    // الإشعارات — فشلها لا يمنع تشغيل التطبيق
+    await step('push', PushService.init);
     runApp(const ProviderScope(child: FenaaApp()));
   }, (e, st) {
     debugPrint('fenaa uncaught: $e\n$st');

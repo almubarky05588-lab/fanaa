@@ -42,6 +42,10 @@ dependencies:
   # الدفع: صفحة ماي فاتورة في Safari الآمن (يدعم Apple Pay)
   flutter_web_auth_2: ^4.1.0
 
+  # الإشعارات (أبل وأندرويد) — Firebase Cloud Messaging
+  firebase_core: any
+  firebase_messaging: any
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

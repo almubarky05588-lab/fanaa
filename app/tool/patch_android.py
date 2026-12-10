@@ -21,6 +21,7 @@ perms = [
     "android.permission.ACCESS_FINE_LOCATION",
     "android.permission.ACCESS_COARSE_LOCATION",
     "android.permission.CAMERA",
+    "android.permission.POST_NOTIFICATIONS",
 ]
 block = "".join(f'    <uses-permission android:name="{x}"/>\n' for x in perms if x not in s)
 if block:

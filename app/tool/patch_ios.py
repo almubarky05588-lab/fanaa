@@ -25,6 +25,8 @@ info.update({
     "UIRequiresFullScreen": True,
     # روابط https://fanaa-15r.pages.dev/store/... تفتح الشاشة المطابقة في go_router
     "FlutterDeepLinkingEnabled": True,
+    # الإشعارات: استقبال إشعارات Firebase في الخلفية
+    "UIBackgroundModes": ["remote-notification"],
 })
 info["UISupportedInterfaceOrientations"] = ["UIInterfaceOrientationPortrait"]
 info.pop("UISupportedInterfaceOrientations~ipad", None)
@@ -66,7 +68,11 @@ print("✅ project.pbxproj (iPhone only)")
 # ------------------------------------------------ Associated Domains
 ent = os.path.join(ROOT, "Runner", "Runner.entitlements")
 with open(ent, "wb") as f:
-    plistlib.dump({"com.apple.developer.associated-domains": [f"applinks:{LINK_HOST}", f"webcredentials:{LINK_HOST}"]}, f)
+    plistlib.dump({
+        "com.apple.developer.associated-domains": [f"applinks:{LINK_HOST}", f"webcredentials:{LINK_HOST}"],
+        # الإشعارات (APNs) — بيئة الإنتاج لنسخ TestFlight والمتجر
+        "aps-environment": "production",
+    }, f)
 p = os.path.join(ROOT, "Runner.xcodeproj", "project.pbxproj")
 s = open(p, encoding="utf-8").read()
 if "CODE_SIGN_ENTITLEMENTS" not in s:
