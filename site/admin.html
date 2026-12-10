@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم فناء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{
+  --deep:#0C3E2A; --green:#157A4E; --lime:#B7E05C; --bg:#F4F3EE; --card:#fff; --ink:#0B2E20;
+  --muted:#5D6B63; --line:#E3E1D8; --clay:#C2562B; --amber:#C98A12; --blue:#2F6FB0;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--green)}
+.hidden{display:none!important}
+
+/* ---------- الدخول */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.login-card{background:var(--card);border-radius:22px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 10px 40px #0c3e2a14}
+.login-card h1{margin:0 0 4px;font-size:26px}
+.login-card p{margin:0 0 22px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand-dot{width:40px;height:40px;border-radius:12px;background:var(--deep);display:grid;place-items:center;color:var(--lime);font-weight:800;font-size:20px}
+
+/* ---------- الهيكل */
+#app{display:flex;min-height:100vh}
+#side{width:240px;flex:0 0 240px;background:var(--deep);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+#side .brand{color:#fff;padding:0 8px}
+#side .brand-dot{background:var(--lime);color:var(--deep)}
+#nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#d8e6dd;text-decoration:none;font-weight:600;margin-bottom:2px}
+#nav a:hover{background:#ffffff12}
+#nav a.on{background:var(--lime);color:var(--deep)}
+#nav .ic{width:22px;text-align:center}
+.badge{margin-inline-start:auto;background:var(--clay);color:#fff;border-radius:20px;font-size:11px;padding:0 7px;line-height:18px}
+#main{flex:1;min-width:0;padding:22px 26px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.top h2{margin:0;font-size:24px;flex:1}
+#menuBtn{display:none}
+.who{color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  #side{position:fixed;inset:0 auto 0 0;right:0;left:auto;z-index:50;transform:translateX(110%);transition:.2s}
+  #side.open{transform:none}
+  #menuBtn{display:inline-flex}
+  #main{padding:16px}
+}
+
+/* ---------- عناصر */
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:#e9efe9;color:var(--deep)}
+.btn.warn{background:var(--clay)}
+.btn.sm{padding:5px 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:default}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-weight:700;font-size:13px;color:var(--muted)}
+.inp{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;width:100%;min-width:0}
+.inp:focus{outline:none;border-color:var(--green)}
+textarea.inp{min-height:84px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1;min-width:140px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:0 1px 0 #0c3e2a0a}
+.card h3{margin:0 0 12px;font-size:17px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-bottom:16px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px}
+.kpi .l{color:var(--muted);font-size:13px;font-weight:700}
+.kpi .v{font-size:26px;font-weight:800;margin-top:4px}
+.kpi .s{font-size:12px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;color:var(--muted);font-size:12px;font-weight:700;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f8f9f5}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-green{background:#e2f3e8;color:#1c6b40}.c-amber{background:#fbefd5;color:#8a5a00}.c-red{background:#fbe3da;color:#9a3412}
+.c-blue{background:#e0ecf8;color:#1f4f82}.c-gray{background:#eceae3;color:#555}
+.empty{color:var(--muted);text-align:center;padding:28px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tools .inp{width:auto;flex:1;min-width:150px}
+.seg{display:inline-flex;background:#e9efe9;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:700;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--deep);box-shadow:0 1px 3px #0001}
+.alert{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:#fbefd5;color:#6b4700;margin-bottom:10px;font-weight:600}
+.alert a{margin-inline-start:auto;font-weight:800}
+.hint{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:10px;overflow-x:auto}
+.bar{flex:1;min-width:14px;max-width:46px;background:var(--green);border-radius:6px 6px 2px 2px;position:relative}
+.bar:hover{background:var(--deep)}
+.bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap}
+.bars-x{display:flex;gap:4px;font-size:10px;color:var(--muted);margin-top:4px}
+.bars-x div{flex:1;min-width:14px;max-width:46px;text-align:center;overflow:hidden}
+.list-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border:0}
+.thumb{width:64px;height:36px;object-fit:cover;border-radius:6px;background:#eee}
+.switch{position:relative;display:inline-block;width:40px;height:22px;flex:0 0 40px}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#cfd6cf;border-radius:22px;cursor:pointer;transition:.15s}
+.switch span:before{content:"";position:absolute;width:16px;height:16px;right:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
+.switch input:checked+span{background:var(--green)}
+.switch input:checked+span:before{transform:translateX(-18px)}
+
+/* ---------- نوافذ */
+#modal{position:fixed;inset:0;background:#0b2e2066;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:100;overflow:auto}
+.modal{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:560px}
+.modal h3{margin:0 0 14px;font-size:19px}
+.modal .foot{display:flex;gap:8px;justify-content:flex-start;margin-top:8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:12px;z-index:200;font-weight:700;box-shadow:0 6px 20px #0003}
+#toast.err{background:var(--clay)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px;margin-bottom:14px}
+.kv b{color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ===================== الدخول ===================== -->
+<div id="login" class="hidden">
+  <div class="login-card">
+    <div class="brand"><div class="brand-dot">ف</div><b style="font-size:18px">فناء</b></div>
+    <h1>لوحة التحكم</h1>
+    <p>للإدارة فقط — ادخل برقم جوالك</p>
+    <div id="stepPhone">
+      <div class="field"><label>رقم الجوال</label><input id="lgPhone" class="inp" dir="ltr" inputmode="numeric" placeholder="05xxxxxxxx"></div>
+      <button class="btn" style="width:100%;justify-content:center" onclick="sendCode()">أرسل رمز التحقق</button>
+    </div>
+    <div id="stepCode" class="hidden">
+      <div class="field"><label>رمز التحقق</label><input id="lgCode" class="inp" dir="ltr" inputmode="numeric" maxlength="4" placeholder="••••" style="letter-spacing:10px;text-align:center;font-size:22px"></div>
+      <button class="btn" style="width:100%;justify-content:center" onclick="verifyCode()">دخول</button>
+      <button class="btn sec" style="width:100%;justify-content:center;margin-top:8px" onclick="showStep('phone')">تغيير الرقم</button>
+    </div>
+    <p id="lgErr" style="color:var(--clay);margin:12px 0 0;font-weight:700"></p>
+  </div>
+</div>
+
+<!-- ===================== اللوحة ===================== -->
+<div id="app" class="hidden">
+  <aside id="side">
+    <div class="brand"><div class="brand-dot">ف</div><b style="font-size:18px">لوحة فناء</b></div>
+    <nav id="nav"></nav>
+    <div style="padding:16px 8px 0;border-top:1px solid #ffffff1f;margin-top:16px">
+      <div class="who" id="who" style="color:#b9cbbf"></div>
+      <a href="#" onclick="logout();return false" style="color:#fff;font-weight:700;font-size:14px">تسجيل الخروج</a>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="top">
+      <button id="menuBtn" class="btn sec" onclick="document.getElementById('side').classList.toggle('open')">☰</button>
+      <h2 id="title"></h2>
+      <div id="topTools" class="tools" style="margin:0"></div>
+    </div>
+    <div id="page"></div>
+  </main>
+</div>
+
+<div id="modal" class="hidden" onclick="if(event.target.id==='modal')closeModal()"><div class="modal" id="modalBox"></div></div>
+<div id="toast" class="hidden"></div>
+
+<script>
+// ============================================================ الإعداد
+const SB_URL = 'https://kzeawenrpvkfmeslxylz.supabase.co';
+const SB_KEY = 'sb_publishable_XT_5L19jAeOu-jOa6Ag61A_Sv1MgoSX';
+const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, storageKey: 'fenaa-admin' } });
+let ME = null, loginPhone = '';
+
+const PAGES = [
+  ['home',      '📊', 'الرئيسية'],
+  ['orders',    '🧾', 'الطلبات'],
+  ['stores',    '🏪', 'المتاجر والتجار'],
+  ['customers', '👥', 'العملاء'],
+  ['finance',   '💰', 'الماليات'],
+  ['marketing', '📣', 'التسويق'],
+  ['content',   '🗂️', 'المحتوى والنصوص'],
+  ['reviews',   '⭐', 'التقييمات'],
+  ['team',      '🛡️', 'فريق الإدارة'],
+  ['settings',  '⚙️', 'الإعدادات'],
+];
+
+const STATUS = {
+  pending:['جديد','c-amber'], accepted:['مقبول','c-blue'], preparing:['قيد التجهيز','c-blue'], ready:['جاهز','c-blue'],
+  out_for_delivery:['في الطريق','c-blue'], delivered:['تم التوصيل','c-green'], cancelled:['ملغي','c-red'], rejected:['مرفوض','c-red'],
+};
+const PAY = { mada:'بطاقة بنكية', credit_card:'بطاقة بنكية', apple_pay:'Apple Pay', stc_pay:'STC Pay', tabby:'تابي', cod:'عند الاستلام' };
+const PAYST = { unpaid:['غير مدفوع','c-gray'], authorized:['محجوز','c-amber'], paid:['مدفوع','c-green'], refunded:['مسترجع','c-red'], failed:['فشل','c-red'] };
+
+// ============================================================ أدوات
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = (n) => (Number(n || 0)).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ر.س';
+const num = (n) => Number(n || 0).toLocaleString('en-US');
+const dt = (s) => s ? new Date(s).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+const d1 = (s) => s ? new Date(s).toLocaleDateString('ar-SA-u-nu-latn', { dateStyle: 'medium' }) : '—';
+const chip = (pair) => pair ? `<span class="chip ${pair[1]}">${pair[0]}</span>` : '';
+const phoneView = (p) => p ? '0' + String(p).replace(/^\+?966/, '') : '—';
+function normPhone(raw) {
+  let d = String(raw || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('966')) d = d.slice(3);
+  d = d.replace(/^0+/, '');
+  return /^5\d{8}$/.test(d) ? '966' + d : null;
+}
+function toast(msg, err) {
+  const t = $('toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.classList.remove('hidden');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+function fail(e) { console.error(e); toast(e?.message || e?.error || 'صار خطأ، حاول مرة ثانية', true); }
+async function q(promise) { const { data, error } = await promise; if (error) throw error; return data; }
+async function audit(action, target, details) { try { await sb.rpc('admin_log', { p_action: action, p_target: target ?? null, p_details: details ?? null }); } catch (_) {} }
+
+function modal(html) { $('modalBox').innerHTML = html; $('modal').classList.remove('hidden'); }
+function closeModal() { $('modal').classList.add('hidden'); $('modalBox').innerHTML = ''; }
+function confirmBox(text, okLabel = 'تأكيد') {
+  return new Promise((res) => {
+    modal(`<h3>${esc(text)}</h3><div class="foot"><button class="btn warn" id="cfOk">${esc(okLabel)}</button><button class="btn sec" id="cfNo">رجوع</button></div>`);
+    $('cfOk').onclick = () => { closeModal(); res(true); };
+    $('cfNo').onclick = () => { closeModal(); res(false); };
+  });
+}
+function csv(name, rows) {
+  if (!rows.length) return toast('ما فيه بيانات للتصدير', true);
+  const keys = Object.keys(rows[0]);
+  const line = (r) => keys.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(',');
+  const blob = new Blob(['﻿' + [keys.join(','), ...rows.map(line)].join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name + '.csv'; a.click();
+}
+async function invokeAdmin(body) {
+  const { data, error } = await sb.functions.invoke('admin-users', { body });
+  if (error) {
+    let msg = error.message;
+    try { msg = (await error.context.json()).error || msg; } catch (_) {}
+    throw new Error(msg);
+  }
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
+async function uploadImage(file, folder) {
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  const path = `admin/${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+  await q(sb.storage.from('products').upload(path, file, { upsert: false, contentType: file.type }));
+  return sb.storage.from('products').getPublicUrl(path).data.publicUrl;
+}
+
+// ============================================================ الدخول
+function showStep(s) { $('stepPhone').classList.toggle('hidden', s !== 'phone'); $('stepCode').classList.toggle('hidden', s !== 'code'); $('lgErr').textContent = ''; }
+async function sendCode() {
+  $('lgErr').textContent = '';
+  const p = normPhone($('lgPhone').value);
+  if (!p) return $('lgErr').textContent = 'رقم الجوال غير صحيح';
+  try {
+    const ok = await q(sb.rpc('is_admin_phone', { p_phone: p }));
+    if (!ok) return $('lgErr').textContent = 'هذا الرقم ما عنده صلاحية دخول اللوحة';
+    const { data, error } = await sb.functions.invoke('otp-send', { body: { phone: p, role: 'admin' } });
+    if (error || data?.error) {
+      let m = data?.error; try { m = m || (await error.context.json()).error; } catch (_) {}
+      return $('lgErr').textContent = m || 'تعذّر إرسال الرمز';
+    }
+    loginPhone = p; showStep('code'); $('lgCode').focus();
+  } catch (e) { $('lgErr').textContent = e.message; }
+}
+async function verifyCode() {
+  $('lgErr').textContent = '';
+  const code = $('lgCode').value.replace(/\D/g, '');
+  if (code.length !== 4) return $('lgErr').textContent = 'اكتب الرمز من ٤ أرقام';
+  const { data, error } = await sb.functions.invoke('otp-verify', { body: { phone: loginPhone, code, role: 'admin' } });
+  if (error || !data?.access_token) {
+    let m = data?.error; try { m = m || (await error.context.json()).error; } catch (_) {}
+    return $('lgErr').textContent = m || 'الرمز غير صحيح';
+  }
+  await sb.auth.setSession({ access_token: data.access_token, refresh_token: data.refresh_token });
+  await boot();
+}
+async function logout() { await sb.auth.signOut(); location.hash = ''; location.reload(); }
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { $('login').classList.remove('hidden'); $('app').classList.add('hidden'); showStep('phone'); return; }
+  const isAdmin = (await sb.rpc('is_admin')).data === true;
+  if (!isAdmin) { await sb.auth.signOut(); $('login').classList.remove('hidden'); $('lgErr').textContent = 'هذا الحساب ما عنده صلاحية'; return; }
+  ME = await q(sb.from('profiles').select('id, full_name, phone').eq('id', session.user.id).single());
+  $('who').textContent = (ME.full_name || 'أدمن') + ' · ' + phoneView(ME.phone);
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  route();
+  refreshBadges();
+  setInterval(refreshBadges, 60000);
+}
+
+// ============================================================ التنقل
+let timer = null;
+window.addEventListener('hashchange', route);
+function route() {
+  if (!ME) return;
+  clearInterval(timer); timer = null;
+  const id = (location.hash.replace('#/', '') || 'home').split('?')[0];
+  const page = PAGES.find((p) => p[0] === id) || PAGES[0];
+  $('nav').innerHTML = PAGES.map((p) =>
+    `<a href="#/${p[0]}" class="${p[0] === page[0] ? 'on' : ''}"><span class="ic">${p[1]}</span>${p[2]}<span class="badge hidden" id="bd-${p[0]}"></span></a>`).join('');
+  $('side').classList.remove('open');
+  $('title').textContent = page[2];
+  $('topTools').innerHTML = '';
+  $('page').innerHTML = '<div class="empty">جاري التحميل…</div>';
+  (VIEWS[page[0]])().catch(fail);
+  refreshBadges(true);
+}
+let badgeCache = {};
+async function refreshBadges(fromCache) {
+  if (!fromCache) {
+    try {
+      const s = await q(sb.rpc('admin_stats', { p_from: new Date(Date.now() - 864e5).toISOString(), p_to: new Date(Date.now() + 6e4).toISOString() }));
+      badgeCache = { orders: s.late_orders, stores: s.pending_stores, finance: s.pending_payouts };
+    } catch (_) {}
+  }
+  for (const [k, v] of Object.entries(badgeCache)) {
+    const b = $('bd-' + k); if (!b) continue;
+    b.textContent = v; b.classList.toggle('hidden', !v);
+  }
+}
+
+// ============================================================ الصفحات
+const VIEWS = {};
+
+// ------------------------------------------------ الرئيسية
+let homeRange = '30';
+VIEWS.home = async () => {
+  $('topTools').innerHTML = `<div class="seg">${[['1','اليوم'],['7','٧ أيام'],['30','٣٠ يوم'],['month','هذا الشهر'],['year','هذه السنة']]
+    .map(([k, l]) => `<button class="${homeRange === k ? 'on' : ''}" onclick="homeRange='${k}';VIEWS.home()">${l}</button>`).join('')}</div>`;
+  const now = new Date(); let from;
+  if (homeRange === 'month') from = new Date(now.getFullYear(), now.getMonth(), 1);
+  else if (homeRange === 'year') from = new Date(now.getFullYear(), 0, 1);
+  else if (homeRange === '1') from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  else from = new Date(Date.now() - Number(homeRange) * 864e5);
+  const s = await q(sb.rpc('admin_stats', { p_from: from.toISOString(), p_to: new Date(Date.now() + 6e4).toISOString() }));
+
+  const alerts = [];
+  if (s.late_orders) alerts.push(`<div class="alert">⏰ ${num(s.late_orders)} طلب متأخر (أكثر من ساعتين بدون تجهيز) <a href="#/orders">عرض</a></div>`);
+  if (s.pending_stores) alerts.push(`<div class="alert">🏪 ${num(s.pending_stores)} متجر جديد ينتظر الاعتماد <a href="#/stores">مراجعة</a></div>`);
+  if (s.pending_payouts) alerts.push(`<div class="alert">💸 ${num(s.pending_payouts)} طلب سحب من التجار <a href="#/finance">مراجعة</a></div>`);
+
+  const ser = s.series || [];
+  const max = Math.max(1, ...ser.map((x) => Number(x.gmv)));
+  const bars = ser.length
+    ? `<div class="bars">${ser.map((x) => `<div class="bar" title="${esc(x.d)} — ${money(x.gmv)} · ${x.orders} طلب" style="height:${Math.max(3, Number(x.gmv) / max * 100)}%"></div>`).join('')}</div>
+       <div class="bars-x">${ser.map((x) => `<div>${esc(String(x.d).slice(5))}</div>`).join('')}</div>`
+    : '<div class="empty">ما فيه مبيعات في هذي الفترة</div>';
+
+  $('page').innerHTML = `
+    ${alerts.join('')}
+    <div class="grid">
+      <div class="kpi"><div class="l">المبيعات</div><div class="v">${money(s.gmv)}</div><div class="s">متوسط الطلب ${money(s.avg_order)}</div></div>
+      <div class="kpi"><div class="l">أرباح المنصة (العمولة)</div><div class="v" style="color:var(--green)">${money(s.commission)}</div></div>
+      <div class="kpi"><div class="l">الطلبات</div><div class="v">${num(s.orders)}</div><div class="s">${num(s.delivered)} مسلّم · ${num(s.active)} جاري · ${num(s.cancelled)} ملغي</div></div>
+      <div class="kpi"><div class="l">عملاء جدد</div><div class="v">${num(s.new_customers)}</div><div class="s">الإجمالي ${num(s.totals.customers)}</div></div>
+      <div class="kpi"><div class="l">تجار جدد</div><div class="v">${num(s.new_merchants)}</div><div class="s">${num(s.totals.stores)} متجر · ${num(s.totals.products)} منتج</div></div>
+    </div>
+    <div class="card"><h3>المبيعات اليومية</h3>${bars}</div>
+    <div class="cols">
+      <div class="card"><h3>أفضل المتاجر</h3>${(s.top_stores || []).map((x) => `<div class="list-row"><span>${esc(x.name)} <span class="who">· ${num(x.orders)} طلب</span></span><b>${money(x.gmv)}</b></div>`).join('') || '<div class="empty">—</div>'}</div>
+      <div class="card"><h3>أكثر المنتجات مبيعًا</h3>${(s.top_products || []).map((x) => `<div class="list-row"><span>${esc(x.name)}</span><b>${num(x.qty)} قطعة</b></div>`).join('') || '<div class="empty">—</div>'}</div>
+    </div>`;
+};
+
+// ------------------------------------------------ الطلبات
+const of = { status: 'all', store: '', from: '', to: '', q: '' };
+let lastOrders = [];
+VIEWS.orders = async () => {
+  const stores = await q(sb.from('nurseries').select('id,name').order('name'));
+  $('topTools').innerHTML = `<button class="btn sec" onclick="exportOrders()">⬇️ تصدير Excel</button>`;
+  $('page').innerHTML = `
+    <div class="card">
+      <div class="tools">
+        <input class="inp" id="oq" placeholder="رقم الطلب أو جوال العميل" value="${esc(of.q)}">
+        <select class="inp" id="ost">${[['all','كل الحالات'],['live','الجارية'],['late','المتأخرة'],...Object.entries(STATUS).map(([k, v]) => [k, v[0]])]
+          .map(([k, l]) => `<option value="${k}" ${of.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <select class="inp" id="osr"><option value="">كل المتاجر</option>${stores.map((x) => `<option value="${x.id}" ${of.store === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+        <input class="inp" type="date" id="ofr" value="${of.from}" title="من">
+        <input class="inp" type="date" id="oto" value="${of.to}" title="إلى">
+        <button class="btn" onclick="applyOrders()">بحث</button>
+      </div>
+      <p class="hint">تتحدّث تلقائيًا كل ٣٠ ثانية. الطلبات الإلكترونية غير المدفوعة ما تظهر.</p>
+      <div class="tbl-wrap" id="otbl"><div class="empty">جاري التحميل…</div></div>
+    </div>`;
+  ['oq'].forEach((id) => $(id).addEventListener('keydown', (e) => e.key === 'Enter' && applyOrders()));
+  await loadOrders();
+  timer = setInterval(() => loadOrders().catch(() => {}), 30000);
+};
+function applyOrders() {
+  of.q = $('oq').value.trim(); of.status = $('ost').value; of.store = $('osr').value; of.from = $('ofr').value; of.to = $('oto').value;
+  loadOrders().catch(fail);
+}
+async function loadOrders() {
+  let qy = sb.from('orders').select('id,order_number,user_id,nursery_id,status,payment_status,payment_method,total,commission,created_at,nurseries(name)')
+    .or('payment_method.eq.cod,payment_status.in.(paid,refunded)')
+    .order('created_at', { ascending: false }).limit(300);
+  if (of.status === 'live') qy = qy.not('status', 'in', '(delivered,cancelled,rejected)');
+  else if (of.status === 'late') qy = qy.in('status', ['pending','accepted','preparing']).lt('created_at', new Date(Date.now() - 2 * 36e5).toISOString());
+  else if (of.status !== 'all') qy = qy.eq('status', of.status);
+  if (of.store) qy = qy.eq('nursery_id', of.store);
+  if (of.from) qy = qy.gte('created_at', new Date(of.from + 'T00:00:00').toISOString());
+  if (of.to) qy = qy.lt('created_at', new Date(new Date(of.to + 'T00:00:00').getTime() + 864e5).toISOString());
+  if (of.q) {
+    const n = of.q.replace(/\D/g, '');
+    const ph = normPhone(of.q);
+    if (ph) {
+      const users = await q(sb.from('profiles').select('id').eq('phone', ph));
+      qy = qy.in('user_id', users.map((u) => u.id).concat(['00000000-0000-0000-0000-000000000000']));
+    } else if (n) qy = qy.eq('order_number', Number(n));
+  }
+  const rows = await q(qy);
+  const ids = [...new Set(rows.map((r) => r.user_id))];
+  const people = ids.length ? await q(sb.from('profiles').select('id,full_name,phone').in('id', ids)) : [];
+  const pm = Object.fromEntries(people.map((p) => [p.id, p]));
+  lastOrders = rows.map((r) => ({ ...r, customer: pm[r.user_id] }));
+  $('otbl').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>التاريخ</th><th>العميل</th><th>المتجر</th><th>المبلغ</th><th>العمولة</th><th>الدفع</th><th>الحالة</th></tr></thead><tbody>
+    ${lastOrders.map((r) => `<tr class="click" onclick="openOrder('${r.id}')">
+      <td><b>${r.order_number}</b></td><td>${dt(r.created_at)}</td>
+      <td>${esc(r.customer?.full_name || '—')}<div class="who">${phoneView(r.customer?.phone)}</div></td>
+      <td>${esc(r.nurseries?.name || '—')}</td><td><b>${money(r.total)}</b></td><td>${money(r.commission)}</td>
+      <td>${esc(PAY[r.payment_method] || r.payment_method)}<div>${chip(PAYST[r.payment_status])}</div></td>
+      <td>${chip(STATUS[r.status])}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه طلبات</div>';
+}
+function exportOrders() {
+  csv('fenaa-orders', lastOrders.map((r) => ({
+    'رقم الطلب': r.order_number, 'التاريخ': dt(r.created_at), 'العميل': r.customer?.full_name || '', 'الجوال': phoneView(r.customer?.phone),
+    'المتجر': r.nurseries?.name || '', 'المبلغ': r.total, 'العمولة': r.commission, 'طريقة الدفع': PAY[r.payment_method] || r.payment_method,
+    'حالة الدفع': PAYST[r.payment_status]?.[0] || r.payment_status, 'الحالة': STATUS[r.status]?.[0] || r.status,
+  })));
+}
+async function openOrder(id) {
+  try {
+    const o = await q(sb.from('orders').select('*, nurseries(name, phone), order_items(name, variant_name, qty, unit_price, line_total), order_status_history(status, note, created_at)').eq('id', id).single());
+    const c = await q(sb.from('profiles').select('full_name, phone').eq('id', o.user_id).maybeSingle());
+    const a = o.address_snapshot || {};
+    const hist = (o.order_status_history || []).sort((x, y) => new Date(x.created_at) - new Date(y.created_at));
+    const canCancel = !['delivered','cancelled','rejected'].includes(o.status);
+    const canRefund = o.payment_status === 'paid' && o.payment_method !== 'cod';
+    modal(`<h3>طلب #${o.order_number} ${chip(STATUS[o.status])}</h3>
+      <div class="kv">
+        <b>العميل</b><span>${esc(c?.full_name || '—')} · <span dir="ltr">${phoneView(c?.phone)}</span></span>
+        <b>المتجر</b><span>${esc(o.nurseries?.name || '—')} · <span dir="ltr">${esc(o.nurseries?.phone || '')}</span></span>
+        <b>العنوان</b><span>${esc([a.label, a.city, a.district, a.street, a.details].filter(Boolean).join(' · ') || '—')}</span>
+        <b>الدفع</b><span>${esc(PAY[o.payment_method] || o.payment_method)} ${chip(PAYST[o.payment_status])}</span>
+        <b>التاريخ</b><span>${dt(o.created_at)}</span>
+        ${o.customer_note ? `<b>ملاحظة</b><span>${esc(o.customer_note)}</span>` : ''}
+        ${o.cancel_reason ? `<b>سبب الإلغاء</b><span>${esc(o.cancel_reason)}</span>` : ''}
+      </div>
+      <table><thead><tr><th>المنتج</th><th>الكمية</th><th>المجموع</th></tr></thead><tbody>
+        ${(o.order_items || []).map((i) => `<tr><td>${esc(i.name)}${i.variant_name ? ` <span class="who">(${esc(i.variant_name)})</span>` : ''}</td><td>${i.qty}</td><td>${money(i.line_total)}</td></tr>`).join('')}
+      </tbody></table>
+      <div class="kv" style="margin-top:12px">
+        <b>المنتجات</b><span>${money(o.subtotal)}</span><b>التوصيل</b><span>${money(o.delivery_fee)}</span>
+        ${Number(o.discount) ? `<b>الخصم</b><span>− ${money(o.discount)} ${o.coupon_code ? `(${esc(o.coupon_code)})` : ''}</span>` : ''}
+        <b>الإجمالي</b><span><b>${money(o.total)}</b></span>
+        <b>عمولة المنصة</b><span style="color:var(--green)"><b>${money(o.commission)}</b></span><b>صافي التاجر</b><span>${money(o.net_payout)}</span>
+      </div>
+      <h3 style="font-size:15px">سجل الحالة</h3>
+      ${hist.map((h) => `<div class="list-row"><span>${chip(STATUS[h.status])} ${esc(h.note || '')}</span><span class="who">${dt(h.created_at)}</span></div>`).join('') || '<div class="who">—</div>'}
+      <div class="foot" style="margin-top:16px">
+        ${canCancel ? `<button class="btn warn" onclick="cancelOrder('${o.id}', ${o.order_number})">إلغاء الطلب</button>` : ''}
+        ${canRefund ? `<button class="btn sec" onclick="markRefunded('${o.id}', ${o.order_number})">تسجيل استرجاع المبلغ</button>` : ''}
+        <button class="btn sec" onclick="closeModal()">إغلاق</button>
+      </div>`);
+  } catch (e) { fail(e); }
+}
+function cancelOrder(id, n) {
+  modal(`<h3>إلغاء الطلب #${n}</h3>
+    <p class="hint" style="margin:0 0 12px">يوصل العميل والتاجر إشعار بالإلغاء، وترجع الكميات للمخزون.</p>
+    <div class="field"><label>سبب الإلغاء (يظهر للعميل)</label><textarea class="inp" id="cr"></textarea></div>
+    <div class="foot"><button class="btn warn" id="cOk">تأكيد الإلغاء</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('cOk').onclick = async () => {
+    try {
+      await q(sb.rpc('update_order_status', { p_order_id: id, p_status: 'cancelled', p_note: $('cr').value.trim() || 'ألغته الإدارة' }));
+      await audit('إلغاء طلب', '#' + n, { reason: $('cr')?.value });
+      closeModal(); toast('تم إلغاء الطلب'); loadOrders().catch(() => {});
+    } catch (e) { fail(e); }
+  };
+}
+async function markRefunded(id, n) {
+  if (!(await confirmBox(`تسجيل أن مبلغ الطلب #${n} رجع للعميل؟ (سوّ الاسترجاع الفعلي من بوابة ماي فاتورة)`, 'تسجيل'))) return;
+  try {
+    await q(sb.from('orders').update({ payment_status: 'refunded' }).eq('id', id));
+    await audit('تسجيل استرجاع', '#' + n);
+    toast('تم التسجيل'); loadOrders().catch(() => {});
+  } catch (e) { fail(e); }
+}
+
+// ------------------------------------------------ المتاجر
+let storeFilter = 'all';
+VIEWS.stores = async () => {
+  $('topTools').innerHTML = `<button class="btn" onclick="addUser('merchant')">＋ إضافة تاجر</button>`;
+  const [stores, owners, cnt] = await Promise.all([
+    q(sb.from('nurseries').select('id,name,owner_id,city,district,phone,commission_rate,is_approved,is_active,is_open,rating_avg,rating_count,created_at').order('created_at', { ascending: false })),
+    q(sb.from('profiles').select('id,full_name,phone,is_active,created_at').eq('role', 'merchant').order('created_at', { ascending: false })),
+    q(sb.from('orders').select('nursery_id').eq('status', 'delivered')),
+  ]);
+  const oc = {}; cnt.forEach((x) => oc[x.nursery_id] = (oc[x.nursery_id] || 0) + 1);
+  const om = Object.fromEntries(owners.map((o) => [o.id, o]));
+  const withStore = new Set(stores.map((s) => s.owner_id));
+  const noStore = owners.filter((o) => !withStore.has(o.id));
+  let list = stores;
+  if (storeFilter === 'pending') list = stores.filter((s) => !s.is_approved);
+  if (storeFilter === 'off') list = stores.filter((s) => !s.is_active);
+  $('page').innerHTML = `
+    <div class="card">
+      <div class="tools"><div class="seg">${[['all','الكل'],['pending','بانتظار الاعتماد'],['off','موقوفة']].map(([k, l]) =>
+        `<button class="${storeFilter === k ? 'on' : ''}" onclick="storeFilter='${k}';VIEWS.stores()">${l}</button>`).join('')}</div></div>
+      <div class="tbl-wrap">${list.length ? `<table><thead><tr><th>المتجر</th><th>المالك</th><th>المدينة</th><th>نسبة الربح</th><th>طلبات مسلّمة</th><th>التقييم</th><th>الحالة</th><th></th></tr></thead><tbody>
+        ${list.map((s) => `<tr>
+          <td><b>${esc(s.name)}</b><div class="who">منذ ${d1(s.created_at)}</div></td>
+          <td>${esc(om[s.owner_id]?.full_name || '—')}<div class="who" dir="ltr">${phoneView(om[s.owner_id]?.phone)}</div></td>
+          <td>${esc([s.city, s.district].filter(Boolean).join(' · ') || '—')}</td>
+          <td><div style="display:flex;gap:4px;align-items:center"><input class="inp" style="width:70px;padding:5px 8px" type="number" min="0" max="99" step="0.5" value="${+(Number(s.commission_rate) * 100).toFixed(2)}" id="cm-${s.id}">%<button class="btn sm sec" onclick="saveCommission('${s.id}', '${esc(s.name).replace(/'/g, '')}')">حفظ</button></div></td>
+          <td>${num(oc[s.id])}</td>
+          <td>${Number(s.rating_count) ? `⭐ ${Number(s.rating_avg).toFixed(1)} <span class="who">(${s.rating_count})</span>` : '—'}</td>
+          <td>${!s.is_approved ? chip(['بانتظار الاعتماد','c-amber']) : s.is_active ? chip(['فعّال','c-green']) : chip(['موقوف','c-red'])}</td>
+          <td style="white-space:nowrap">
+            ${!s.is_approved ? `<button class="btn sm" onclick="setStore('${s.id}', {is_approved:true}, 'اعتماد متجر', '${esc(s.name).replace(/'/g, '')}')">اعتماد</button>` : ''}
+            ${s.is_active ? `<button class="btn sm warn" onclick="setStore('${s.id}', {is_active:false}, 'إيقاف متجر', '${esc(s.name).replace(/'/g, '')}')">إيقاف</button>`
+                          : `<button class="btn sm" onclick="setStore('${s.id}', {is_active:true}, 'تفعيل متجر', '${esc(s.name).replace(/'/g, '')}')">تفعيل</button>`}
+          </td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه متاجر</div>'}</div>
+    </div>
+    ${noStore.length ? `<div class="card"><h3>تجار ما أنشأوا متجرهم بعد</h3><p class="hint">يكمل التاجر بيانات متجره أول ما يدخل التطبيق برقمه.</p>
+      ${noStore.map((o) => `<div class="list-row"><span>${esc(o.full_name || 'بدون اسم')} · <span dir="ltr">${phoneView(o.phone)}</span></span><span class="who">${d1(o.created_at)}</span></div>`).join('')}</div>` : ''}`;
+};
+async function saveCommission(id, name) {
+  const v = Number($('cm-' + id).value);
+  if (!(v >= 0 && v < 100)) return toast('النسبة بين ٠ و ٩٩', true);
+  try {
+    await q(sb.from('nurseries').update({ commission_rate: v / 100 }).eq('id', id));
+    await audit('تغيير نسبة الربح', name, { percent: v });
+    toast('تم حفظ النسبة — تنطبق على الطلبات الجديدة');
+  } catch (e) { fail(e); }
+}
+async function setStore(id, patch, action, name) {
+  if (patch.is_active === false && !(await confirmBox(`إيقاف «${name}»؟ ما راح يستقبل طلبات جديدة.`, 'إيقاف'))) return;
+  try { await q(sb.from('nurseries').update(patch).eq('id', id)); await audit(action, name); toast('تم'); VIEWS.stores(); } catch (e) { fail(e); }
+}
+function addUser(role) {
+  const t = role === 'merchant' ? 'إضافة تاجر' : 'إضافة عميل';
+  modal(`<h3>${t}</h3>
+    ${role === 'merchant' ? '<p class="hint" style="margin:0 0 12px">ينشأ حساب التاجر برقمه، ويدخل التطبيق من «صاحب متجر» ويكمل بيانات متجره.</p>' : ''}
+    <div class="field"><label>الاسم</label><input class="inp" id="nuName"></div>
+    <div class="field"><label>رقم الجوال</label><input class="inp" id="nuPhone" dir="ltr" inputmode="numeric" placeholder="05xxxxxxxx"></div>
+    <div class="foot"><button class="btn" id="nuOk">إضافة</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('nuOk').onclick = async () => {
+    try {
+      $('nuOk').disabled = true;
+      await invokeAdmin({ action: 'create_user', role, name: $('nuName').value, phone: $('nuPhone').value });
+      closeModal(); toast('تمت الإضافة'); route();
+    } catch (e) { $('nuOk').disabled = false; fail(e); }
+  };
+}
+
+// ------------------------------------------------ العملاء
+let custQ = '';
+VIEWS.customers = async () => {
+  $('topTools').innerHTML = `<button class="btn sec" onclick="exportCustomers()">⬇️ تصدير</button><button class="btn" onclick="addUser('customer')">＋ إضافة عميل</button>`;
+  let qy = sb.from('profiles').select('id,full_name,phone,is_active,created_at,loyalty_points').eq('role', 'customer').order('created_at', { ascending: false }).limit(500);
+  if (custQ) {
+    const ph = normPhone(custQ);
+    qy = ph ? qy.eq('phone', ph) : qy.ilike('full_name', `%${custQ}%`);
+  }
+  const rows = await q(qy);
+  const ords = rows.length ? await q(sb.from('orders').select('user_id,total').in('user_id', rows.map((r) => r.id)).eq('status', 'delivered')) : [];
+  const agg = {}; ords.forEach((o) => { agg[o.user_id] = agg[o.user_id] || { n: 0, t: 0 }; agg[o.user_id].n++; agg[o.user_id].t += Number(o.total); });
+  window._cust = rows.map((r) => ({ ...r, ...(agg[r.id] || { n: 0, t: 0 }) }));
+  $('page').innerHTML = `<div class="card">
+    <div class="tools"><input class="inp" id="cq" placeholder="ابحث بالاسم أو الجوال" value="${esc(custQ)}"><button class="btn" onclick="custQ=$('cq').value.trim();VIEWS.customers()">بحث</button></div>
+    <div class="tbl-wrap">${rows.length ? `<table><thead><tr><th>الاسم</th><th>الجوال</th><th>التسجيل</th><th>الطلبات</th><th>المشتريات</th><th>الحالة</th><th></th></tr></thead><tbody>
+      ${window._cust.map((r) => `<tr><td><b>${esc(r.full_name || 'بدون اسم')}</b></td><td dir="ltr" style="text-align:right">${phoneView(r.phone)}</td><td>${d1(r.created_at)}</td>
+        <td>${num(r.n)}</td><td>${money(r.t)}</td><td>${r.is_active ? chip(['فعّال','c-green']) : chip(['موقوف','c-red'])}</td>
+        <td>${r.is_active ? `<button class="btn sm warn" onclick="setUserActive('${r.id}', false, '${esc(r.full_name || '').replace(/'/g, '')}')">إيقاف</button>`
+                         : `<button class="btn sm" onclick="setUserActive('${r.id}', true, '${esc(r.full_name || '').replace(/'/g, '')}')">تفعيل</button>`}
+          <button class="btn sm sec" onclick="of.q='${phoneView(r.phone)}';of.status='all';location.hash='#/orders'">طلباته</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه عملاء</div>'}</div></div>`;
+  $('cq').addEventListener('keydown', (e) => { if (e.key === 'Enter') { custQ = $('cq').value.trim(); VIEWS.customers(); } });
+};
+function exportCustomers() { csv('fenaa-customers', (window._cust || []).map((r) => ({ 'الاسم': r.full_name, 'الجوال': phoneView(r.phone), 'التسجيل': d1(r.created_at), 'الطلبات': r.n, 'المشتريات': r.t, 'الحالة': r.is_active ? 'فعّال' : 'موقوف' }))); }
+async function setUserActive(id, active, name) {
+  if (!active && !(await confirmBox(`إيقاف حساب «${name}»؟ ما يقدر يطلب من التطبيق.`, 'إيقاف'))) return;
+  try { await q(sb.from('profiles').update({ is_active: active }).eq('id', id)); await audit(active ? 'تفعيل حساب' : 'إيقاف حساب', name); toast('تم'); route(); } catch (e) { fail(e); }
+}
+
+// ------------------------------------------------ الماليات
+VIEWS.finance = async () => {
+  const [bal, pays] = await Promise.all([
+    q(sb.rpc('admin_balances')),
+    q(sb.from('payouts').select('*, nurseries(name)').order('requested_at', { ascending: false }).limit(200)),
+  ]);
+  window._bal = bal;
+  const t = bal.reduce((a, b) => ({ comm: a.comm + Number(b.commission), due: a.due + Math.max(0, Number(b.due)), owe: a.owe + Math.max(0, -Number(b.due)), paid: a.paid + Number(b.paid_out) }), { comm: 0, due: 0, owe: 0, paid: 0 });
+  const PS = { requested: ['طلب جديد','c-amber'], processing: ['قيد التحويل','c-blue'], paid: ['تم التحويل','c-green'], rejected: ['مرفوض','c-red'] };
+  $('topTools').innerHTML = `<button class="btn sec" onclick="exportBalances()">⬇️ تصدير</button>`;
+  $('page').innerHTML = `
+    <div class="grid">
+      <div class="kpi"><div class="l">إجمالي أرباح المنصة</div><div class="v" style="color:var(--green)">${money(t.comm)}</div><div class="s">من الطلبات المسلّمة</div></div>
+      <div class="kpi"><div class="l">مستحق للتجار</div><div class="v">${money(t.due)}</div><div class="s">من الدفع الإلكتروني</div></div>
+      <div class="kpi"><div class="l">مستحق للمنصة على التجار</div><div class="v" style="color:var(--clay)">${money(t.owe)}</div><div class="s">عمولة طلبات الدفع عند الاستلام</div></div>
+      <div class="kpi"><div class="l">تم تحويله للتجار</div><div class="v">${money(t.paid)}</div></div>
+    </div>
+    <div class="card"><h3>حسابات المتاجر</h3>
+      <p class="hint">الإلكتروني: المبلغ يوصل المنصة وتحوّل صافيه للتاجر. عند الاستلام: التاجر يستلم الكاش ويدين للمنصة بالعمولة.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>المتجر</th><th>طلبات مسلّمة</th><th>المبيعات</th><th>العمولة</th><th>صافي إلكتروني</th><th>عمولة كاش</th><th>محوّل</th><th>الرصيد</th><th></th></tr></thead><tbody>
+      ${bal.map((b) => `<tr><td><b>${esc(b.name)}</b></td><td>${num(b.delivered_orders)}</td><td>${money(b.gross)}</td><td>${money(b.commission)}</td>
+        <td>${money(b.online_net)}</td><td>${money(b.cod_commission)}</td><td>${money(b.paid_out)}</td>
+        <td><b style="color:${Number(b.due) >= 0 ? 'var(--ink)' : 'var(--clay)'}">${Number(b.due) >= 0 ? money(b.due) + ' للتاجر' : money(-b.due) + ' للمنصة'}</b></td>
+        <td>${Number(b.due) > 0 ? `<button class="btn sm" onclick="recordPayout('${b.nursery_id}', '${esc(b.name).replace(/'/g, '')}', ${Number(b.due)})">تسجيل تحويل</button>` : ''}</td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div class="card"><h3>طلبات السحب والتحويلات</h3>
+      <div class="tbl-wrap">${pays.length ? `<table><thead><tr><th>المتجر</th><th>المبلغ</th><th>الآيبان</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة</th><th></th></tr></thead><tbody>
+        ${pays.map((p) => `<tr><td>${esc(p.nurseries?.name)}</td><td><b>${money(p.amount)}</b></td><td dir="ltr">${p.iban_last4 ? '••••' + esc(p.iban_last4) : '—'}</td>
+          <td>${dt(p.requested_at)}${p.paid_at ? `<div class="who">حُوّل ${d1(p.paid_at)}</div>` : ''}</td><td>${chip(PS[p.status])}</td><td>${esc(p.note || '')}</td>
+          <td style="white-space:nowrap">${['requested','processing'].includes(p.status) ? `<button class="btn sm" onclick="payoutSet('${p.id}','paid')">تم التحويل</button> <button class="btn sm warn" onclick="payoutSet('${p.id}','rejected')">رفض</button>` : ''}</td></tr>`).join('')}
+        </tbody></table>` : '<div class="empty">ما فيه طلبات سحب</div>'}</div></div>`;
+};
+function exportBalances() { csv('fenaa-balances', (window._bal || []).map((b) => ({ 'المتجر': b.name, 'طلبات مسلّمة': b.delivered_orders, 'المبيعات': b.gross, 'العمولة': b.commission, 'صافي إلكتروني': b.online_net, 'عمولة كاش': b.cod_commission, 'محوّل': b.paid_out, 'الرصيد': b.due }))); }
+function recordPayout(nid, name, due) {
+  modal(`<h3>تسجيل تحويل لـ «${esc(name)}»</h3>
+    <p class="hint" style="margin:0 0 12px">سوّ التحويل البنكي أول، وبعدها سجّله هنا. المستحق الحالي: <b>${money(due)}</b></p>
+    <div class="field"><label>المبلغ المحوّل</label><input class="inp" id="poAmt" type="number" step="0.01" value="${due.toFixed(2)}"></div>
+    <div class="field"><label>ملاحظة (رقم الحوالة مثلًا)</label><input class="inp" id="poNote"></div>
+    <div class="foot"><button class="btn" id="poOk">تسجيل</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('poOk').onclick = async () => {
+    const amt = Number($('poAmt').value);
+    if (!(amt > 0)) return toast('اكتب المبلغ', true);
+    try {
+      await q(sb.from('payouts').insert({ nursery_id: nid, amount: amt, status: 'paid', paid_at: new Date().toISOString(), note: $('poNote').value.trim() || 'تحويل من الإدارة' }));
+      await audit('تسجيل تحويل للتاجر', name, { amount: amt });
+      closeModal(); toast('تم التسجيل'); VIEWS.finance();
+    } catch (e) { fail(e); }
+  };
+}
+async function payoutSet(id, status) {
+  if (!(await confirmBox(status === 'paid' ? 'تأكيد إن المبلغ انحوّل للتاجر؟' : 'رفض طلب السحب؟', status === 'paid' ? 'تم التحويل' : 'رفض'))) return;
+  try {
+    await q(sb.from('payouts').update({ status, paid_at: status === 'paid' ? new Date().toISOString() : null }).eq('id', id));
+    await audit(status === 'paid' ? 'اعتماد سحب' : 'رفض سحب', id);
+    toast('تم'); VIEWS.finance();
+  } catch (e) { fail(e); }
+}
+
+// ------------------------------------------------ التسويق
+let mkTab = 'push';
+VIEWS.marketing = async () => {
+  $('topTools').innerHTML = `<div class="seg">${[['push','إشعارات إعلانية'],['banners','البنرات'],['coupons','الكوبونات']]
+    .map(([k, l]) => `<button class="${mkTab === k ? 'on' : ''}" onclick="mkTab='${k}';VIEWS.marketing()">${l}</button>`).join('')}</div>`;
+  if (mkTab === 'push') return pushView();
+  if (mkTab === 'banners') return bannersView();
+  return couponsView();
+};
+async function pushView() {
+  const hist = await q(sb.from('admin_audit').select('details, created_at').eq('action', 'إشعار إعلاني').order('created_at', { ascending: false }).limit(20));
+  $('page').innerHTML = `<div class="cols">
+    <div class="card"><h3>إرسال إشعار</h3>
+      <p class="hint">يوصل على جوالات الفئة المختارة، ويظهر في صفحة الإشعارات داخل التطبيق.</p>
+      <div class="field"><label>إلى</label><select class="inp" id="pbRole"><option value="all">الكل</option><option value="customer">العملاء</option><option value="merchant">التجار</option></select></div>
+      <div class="field"><label>العنوان</label><input class="inp" id="pbTitle" maxlength="60" placeholder="مثال: خصم ٢٠٪ على النباتات الداخلية 🌿"></div>
+      <div class="field"><label>النص</label><textarea class="inp" id="pbBody" maxlength="180" placeholder="العرض ساري لين نهاية الأسبوع"></textarea></div>
+      <button class="btn" id="pbOk">إرسال</button>
+    </div>
+    <div class="card"><h3>آخر الإشعارات المرسلة</h3>
+      ${hist.map((h) => `<div class="list-row"><span><b>${esc(h.details?.title)}</b><div class="who">${esc(h.details?.body)} · ${({ all: 'الكل', customer: 'العملاء', merchant: 'التجار' })[h.details?.role] || ''} · ${num(h.details?.count)} مستلم</div></span><span class="who">${dt(h.created_at)}</span></div>`).join('') || '<div class="empty">لسا ما أرسلت</div>'}
+    </div></div>`;
+  $('pbOk').onclick = async () => {
+    const role = $('pbRole').value, title = $('pbTitle').value.trim(), body = $('pbBody').value.trim();
+    if (!title) return toast('اكتب العنوان', true);
+    if (!(await confirmBox(`إرسال «${title}» إلى ${({ all: 'الكل', customer: 'العملاء', merchant: 'التجار' })[role]}؟`, 'إرسال'))) return;
+    try {
+      const n = await q(sb.rpc('admin_broadcast', { p_role: role, p_title: title, p_body: body }));
+      await audit('إشعار إعلاني', title, { role, title, body, count: n });
+      toast(`انرسل لـ ${num(n)} مستخدم`); pushView();
+    } catch (e) { fail(e); }
+  };
+}
+const LINK = { none: 'بدون رابط', stores: 'قائمة المتاجر', store: 'متجر', category: 'قسم', url: 'رابط خارجي' };
+async function bannersView() {
+  const rows = await q(sb.from('banners').select('*').order('sort'));
+  window._banners = rows;
+  $('page').innerHTML = `<div class="card">
+    <div class="tools"><button class="btn" onclick="editBanner()">＋ بنر جديد</button><span class="hint" style="margin:0">تظهر في أعلى الرئيسية بالترتيب، والمنتهية تختفي تلقائيًا.</span></div>
+    <div class="tbl-wrap">${rows.length ? `<table><thead><tr><th>الصورة</th><th>العنوان</th><th>الرابط</th><th>الترتيب</th><th>المدة</th><th>ظاهر</th><th></th></tr></thead><tbody>
+    ${rows.map((b) => `<tr><td>${b.image_url ? `<img class="thumb" src="${esc(b.image_url)}">` : '—'}</td><td><b>${esc(b.title || '')}</b><div class="who">${esc(b.subtitle || '')}</div></td>
+      <td>${esc(LINK[b.link_type] || b.link_type || '')}</td><td>${b.sort ?? 0}</td>
+      <td class="who">${b.starts_at ? d1(b.starts_at) : 'الآن'} ← ${b.ends_at ? d1(b.ends_at) : 'مفتوح'}</td>
+      <td><label class="switch"><input type="checkbox" ${b.is_active ? 'checked' : ''} onchange="toggleRow('banners','id','${b.id}',this.checked,'بنر')"><span></span></label></td>
+      <td style="white-space:nowrap"><button class="btn sm sec" onclick="editBanner('${b.id}')">تعديل</button> <button class="btn sm warn" onclick="delRow('banners','id','${b.id}','حذف بنر','${esc(b.title || '').replace(/'/g, '')}')">حذف</button></td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">ما فيه بنرات</div>'}</div></div>`;
+}
+async function editBanner(id) {
+  const b = (window._banners || []).find((x) => x.id === id) || { link_type: 'none', sort: (window._banners || []).length, is_active: true };
+  const [stores, cats] = await Promise.all([q(sb.from('nurseries').select('id,name').eq('is_active', true).order('name')), q(sb.from('categories').select('id,name_ar').order('sort'))]);
+  const iso = (s) => s ? new Date(s).toISOString().slice(0, 10) : '';
+  modal(`<h3>${id ? 'تعديل بنر' : 'بنر جديد'}</h3>
+    <div class="field"><label>الصورة (مقاس عريض ٢:١ تقريبًا)</label><input type="file" accept="image/*" id="bnFile" class="inp">
+      ${b.image_url ? `<img src="${esc(b.image_url)}" style="width:100%;border-radius:10px;margin-top:6px">` : ''}</div>
+    <div class="row"><div class="field"><label>العنوان</label><input class="inp" id="bnTitle" value="${esc(b.title || '')}"></div>
+      <div class="field"><label>نص الزر</label><input class="inp" id="bnCta" value="${esc(b.cta_label || '')}" placeholder="تسوّق الآن"></div></div>
+    <div class="field"><label>نص فرعي</label><input class="inp" id="bnSub" value="${esc(b.subtitle || '')}"></div>
+    <div class="row"><div class="field"><label>عند الضغط يفتح</label><select class="inp" id="bnLt">${Object.entries(LINK).map(([k, l]) => `<option value="${k}" ${b.link_type === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="field" id="bnLvWrap"></div></div>
+    <div class="row"><div class="field"><label>يبدأ</label><input class="inp" type="date" id="bnFrom" value="${iso(b.starts_at)}"></div>
+      <div class="field"><label>ينتهي</label><input class="inp" type="date" id="bnTo" value="${iso(b.ends_at)}"></div>
+      <div class="field"><label>الترتيب</label><input class="inp" type="number" id="bnSort" value="${b.sort ?? 0}"></div></div>
+    <div class="foot"><button class="btn" id="bnOk">حفظ</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  const lv = () => {
+    const t = $('bnLt').value;
+    $('bnLvWrap').innerHTML = t === 'store' ? `<label>المتجر</label><select class="inp" id="bnLv">${stores.map((s) => `<option value="${s.id}" ${b.link_value === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`
+      : t === 'category' ? `<label>القسم</label><select class="inp" id="bnLv">${cats.map((c) => `<option value="${c.id}" ${b.link_value === c.id ? 'selected' : ''}>${esc(c.name_ar)}</option>`).join('')}</select>`
+      : t === 'url' ? `<label>الرابط</label><input class="inp" id="bnLv" dir="ltr" value="${esc(b.link_value || '')}" placeholder="https://">` : '';
+  };
+  $('bnLt').onchange = lv; lv();
+  $('bnOk').onclick = async () => {
+    try {
+      $('bnOk').disabled = true;
+      let image_url = b.image_url || null;
+      const f = $('bnFile').files[0];
+      if (f) image_url = await uploadImage(f, 'banners');
+      if (!image_url) { $('bnOk').disabled = false; return toast('اختر صورة للبنر', true); }
+      const row = {
+        title: $('bnTitle').value.trim() || null, subtitle: $('bnSub').value.trim() || null, cta_label: $('bnCta').value.trim() || null,
+        image_url, link_type: $('bnLt').value, link_value: $('bnLv') ? $('bnLv').value.trim() || null : null,
+        sort: Number($('bnSort').value) || 0,
+        starts_at: $('bnFrom').value ? new Date($('bnFrom').value + 'T00:00:00').toISOString() : null,
+        ends_at: $('bnTo').value ? new Date($('bnTo').value + 'T23:59:59').toISOString() : null,
+      };
+      if (id) await q(sb.from('banners').update(row).eq('id', id));
+      else await q(sb.from('banners').insert({ ...row, is_active: true }));
+      await audit(id ? 'تعديل بنر' : 'إضافة بنر', row.title || '');
+      closeModal(); toast('تم الحفظ'); bannersView();
+    } catch (e) { $('bnOk').disabled = false; fail(e); }
+  };
+}
+async function couponsView() {
+  const rows = await q(sb.from('coupons').select('*, nurseries(name)').order('code'));
+  window._coupons = rows;
+  $('page').innerHTML = `<div class="card">
+    <div class="tools"><button class="btn" onclick="editCoupon()">＋ كوبون جديد</button></div>
+    <div class="tbl-wrap">${rows.length ? `<table><thead><tr><th>الكود</th><th>الخصم</th><th>الحد الأدنى</th><th>المتجر</th><th>الاستخدام</th><th>المدة</th><th>فعّال</th><th></th></tr></thead><tbody>
+    ${rows.map((c) => `<tr><td><b dir="ltr">${esc(c.code)}</b></td><td>${c.type === 'percent' ? Number(c.value) + '٪' + (c.max_discount ? ` <span class="who">(حد ${money(c.max_discount)})</span>` : '') : money(c.value)}</td>
+      <td>${Number(c.min_order) ? money(c.min_order) : '—'}</td><td>${esc(c.nurseries?.name || 'كل المتاجر')}</td>
+      <td>${num(c.used_count)}${c.usage_limit ? ' / ' + num(c.usage_limit) : ''}</td><td class="who">${c.starts_at ? d1(c.starts_at) : 'الآن'} ← ${c.ends_at ? d1(c.ends_at) : 'مفتوح'}</td>
+      <td><label class="switch"><input type="checkbox" ${c.is_active ? 'checked' : ''} onchange="toggleRow('coupons','code','${esc(c.code)}',this.checked,'كوبون')"><span></span></label></td>
+      <td style="white-space:nowrap"><button class="btn sm sec" onclick="editCoupon('${esc(c.code)}')">تعديل</button></td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">ما فيه كوبونات</div>'}</div></div>`;
+}
+async function editCoupon(code) {
+  const c = (window._coupons || []).find((x) => x.code === code) || { type: 'percent', is_active: true, per_user_limit: 1 };
+  const stores = await q(sb.from('nurseries').select('id,name').order('name'));
+  const iso = (s) => s ? new Date(s).toISOString().slice(0, 10) : '';
+  modal(`<h3>${code ? 'تعديل كوبون' : 'كوبون جديد'}</h3>
+    <div class="row"><div class="field"><label>الكود</label><input class="inp" id="cpCode" dir="ltr" value="${esc(c.code || '')}" ${code ? 'disabled' : ''} placeholder="FENAA20"></div>
+      <div class="field"><label>النوع</label><select class="inp" id="cpType"><option value="percent" ${c.type === 'percent' ? 'selected' : ''}>نسبة ٪</option><option value="fixed" ${c.type === 'fixed' ? 'selected' : ''}>مبلغ ثابت</option></select></div>
+      <div class="field"><label>القيمة</label><input class="inp" id="cpVal" type="number" step="0.01" value="${c.value ?? ''}"></div></div>
+    <div class="row"><div class="field"><label>حد أدنى للطلب</label><input class="inp" id="cpMin" type="number" value="${c.min_order ?? ''}"></div>
+      <div class="field"><label>أقصى خصم (للنسبة)</label><input class="inp" id="cpMax" type="number" value="${c.max_discount ?? ''}"></div></div>
+    <div class="row"><div class="field"><label>عدد الاستخدام الكلي</label><input class="inp" id="cpLim" type="number" value="${c.usage_limit ?? ''}" placeholder="بدون حد"></div>
+      <div class="field"><label>لكل عميل</label><input class="inp" id="cpPer" type="number" value="${c.per_user_limit ?? 1}"></div></div>
+    <div class="field"><label>المتجر</label><select class="inp" id="cpStore"><option value="">كل المتاجر</option>${stores.map((s) => `<option value="${s.id}" ${c.nursery_id === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
+    <div class="row"><div class="field"><label>يبدأ</label><input class="inp" type="date" id="cpFrom" value="${iso(c.starts_at)}"></div><div class="field"><label>ينتهي</label><input class="inp" type="date" id="cpTo" value="${iso(c.ends_at)}"></div></div>
+    <div class="foot"><button class="btn" id="cpOk">حفظ</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('cpOk').onclick = async () => {
+    const row = {
+      type: $('cpType').value, value: Number($('cpVal').value), min_order: Number($('cpMin').value) || 0,
+      max_discount: $('cpMax').value ? Number($('cpMax').value) : null, usage_limit: $('cpLim').value ? Number($('cpLim').value) : null,
+      per_user_limit: Number($('cpPer').value) || 1, nursery_id: $('cpStore').value || null,
+      starts_at: $('cpFrom').value ? new Date($('cpFrom').value + 'T00:00:00').toISOString() : null,
+      ends_at: $('cpTo').value ? new Date($('cpTo').value + 'T23:59:59').toISOString() : null,
+    };
+    if (!(row.value > 0)) return toast('اكتب قيمة الخصم', true);
+    if (row.type === 'percent' && row.value > 100) return toast('النسبة ما تتجاوز ١٠٠', true);
+    try {
+      if (code) await q(sb.from('coupons').update(row).eq('code', code));
+      else {
+        const k = $('cpCode').value.trim().toUpperCase();
+        if (!/^[A-Z0-9_-]{3,20}$/.test(k)) return toast('الكود حروف إنجليزية وأرقام (٣–٢٠)', true);
+        await q(sb.from('coupons').insert({ ...row, code: k, is_active: true }));
+      }
+      await audit(code ? 'تعديل كوبون' : 'إضافة كوبون', code || $('cpCode').value.trim().toUpperCase(), row);
+      closeModal(); toast('تم الحفظ'); couponsView();
+    } catch (e) { fail(e); }
+  };
+}
+async function toggleRow(table, key, id, val, label) {
+  try { await q(sb.from(table).update({ is_active: val }).eq(key, id)); await audit((val ? 'إظهار ' : 'إخفاء ') + label, id); toast(val ? 'تم التفعيل' : 'تم الإخفاء'); }
+  catch (e) { fail(e); route(); }
+}
+async function delRow(table, key, id, action, name) {
+  if (!(await confirmBox(`${action} «${name}»؟`, 'حذف'))) return;
+  try { await q(sb.from(table).delete().eq(key, id)); await audit(action, name); toast('تم الحذف'); route(); } catch (e) { fail(e); }
+}
+
+// ------------------------------------------------ المحتوى
+let ctTab = 'texts';
+const TEXTS = [
+  ['home_title', 'عنوان الرئيسية', 'يظهر فوق البحث في الصفحة الرئيسية'],
+  ['home_subtitle', 'النص الفرعي للرئيسية', ''],
+  ['promo_strip', 'شريط العروض', 'سطر إعلاني قصير يظهر أعلى الرئيسية (اتركه فاضي لإخفائه)'],
+  ['merchant_welcome', 'رسالة ترحيب التجار', 'تظهر للتاجر في لوحة متجره'],
+];
+VIEWS.content = async () => {
+  $('topTools').innerHTML = `<div class="seg">${[['texts','نصوص التطبيق'],['cats','الأقسام']].map(([k, l]) =>
+    `<button class="${ctTab === k ? 'on' : ''}" onclick="ctTab='${k}';VIEWS.content()">${l}</button>`).join('')}</div>`;
+  if (ctTab === 'cats') return catsView();
+  const row = await q(sb.from('app_settings').select('value').eq('key', 'texts').maybeSingle());
+  const v = row?.value || {};
+  $('page').innerHTML = `<div class="card" style="max-width:720px">
+    <h3>نصوص التطبيق الإعلانية</h3>
+    <p class="hint">تتغيّر في التطبيق مباشرة بدون تحديث (من النسخة الجاية). اترك الخانة فاضية عشان يظهر النص الافتراضي.</p>
+    ${TEXTS.map(([k, l, h]) => `<div class="field"><label>${l}</label><input class="inp" id="tx-${k}" value="${esc(v[k] || '')}">${h ? `<span class="who">${h}</span>` : ''}</div>`).join('')}
+    <button class="btn" id="txOk">حفظ النصوص</button></div>`;
+  $('txOk').onclick = async () => {
+    const val = Object.fromEntries(TEXTS.map(([k]) => [k, $('tx-' + k).value.trim()]));
+    try { await saveSetting('texts', val); toast('تم الحفظ'); } catch (e) { fail(e); }
+  };
+};
+async function catsView() {
+  const rows = await q(sb.from('categories').select('*').order('sort'));
+  window._cats = rows;
+  $('page').innerHTML = `<div class="card">
+    <div class="tools"><button class="btn" onclick="editCat()">＋ قسم جديد</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>القسم</th><th>بالإنجليزي</th><th>الشكل</th><th>الترتيب</th><th>ظاهر</th><th></th></tr></thead><tbody>
+    ${rows.map((c) => `<tr><td>${c.image_url ? `<img class="thumb" style="width:36px" src="${esc(c.image_url)}"> ` : esc(c.icon || '')} <b>${esc(c.name_ar)}</b></td><td>${esc(c.name_en || '')}</td>
+      <td>${({ icon: 'أيقونة', image: 'صورة', text: 'نص' })[c.display_mode] || esc(c.display_mode || '')}</td><td>${c.sort}</td>
+      <td><label class="switch"><input type="checkbox" ${c.is_active ? 'checked' : ''} onchange="toggleRow('categories','id','${c.id}',this.checked,'قسم')"><span></span></label></td>
+      <td><button class="btn sm sec" onclick="editCat('${c.id}')">تعديل</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function editCat(id) {
+  const c = (window._cats || []).find((x) => x.id === id) || { display_mode: 'icon', sort: (window._cats || []).length, is_active: true };
+  modal(`<h3>${id ? 'تعديل قسم' : 'قسم جديد'}</h3>
+    <div class="row"><div class="field"><label>الاسم بالعربي</label><input class="inp" id="ctAr" value="${esc(c.name_ar || '')}"></div>
+      <div class="field"><label>بالإنجليزي</label><input class="inp" id="ctEn" dir="ltr" value="${esc(c.name_en || '')}"></div></div>
+    <div class="row"><div class="field"><label>الشكل</label><select class="inp" id="ctMode">${[['icon','أيقونة'],['image','صورة'],['text','نص']].map(([k, l]) => `<option value="${k}" ${c.display_mode === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="field"><label>الترتيب</label><input class="inp" type="number" id="ctSort" value="${c.sort ?? 0}"></div>
+      <div class="field"><label>لون الخلفية</label><input class="inp" type="color" id="ctBg" value="${esc(c.bg_color || '#E8F1E4')}"></div></div>
+    <div class="field"><label>صورة القسم (لشكل «صورة»)</label><input type="file" accept="image/*" id="ctFile" class="inp">${c.image_url ? `<img src="${esc(c.image_url)}" class="thumb" style="width:60px;height:60px;margin-top:6px">` : ''}</div>
+    <div class="foot"><button class="btn" id="ctOk">حفظ</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('ctOk').onclick = async () => {
+    const name_ar = $('ctAr').value.trim();
+    if (!name_ar) return toast('اكتب اسم القسم', true);
+    try {
+      $('ctOk').disabled = true;
+      let image_url = c.image_url || null;
+      const f = $('ctFile').files[0]; if (f) image_url = await uploadImage(f, 'categories');
+      const row = { name_ar, name_en: $('ctEn').value.trim() || null, display_mode: $('ctMode').value, sort: Number($('ctSort').value) || 0, bg_color: $('ctBg').value, image_url };
+      if (id) await q(sb.from('categories').update(row).eq('id', id));
+      else await q(sb.from('categories').insert({ ...row, slug: 'c-' + Date.now().toString(36), is_active: true }));
+      await audit(id ? 'تعديل قسم' : 'إضافة قسم', name_ar);
+      closeModal(); toast('تم الحفظ'); catsView();
+    } catch (e) { $('ctOk').disabled = false; fail(e); }
+  };
+}
+
+// ------------------------------------------------ التقييمات
+VIEWS.reviews = async () => {
+  const rows = await q(sb.from('reviews').select('id,rating,comment,created_at,user_id,nurseries(name)').order('created_at', { ascending: false }).limit(300));
+  const ids = [...new Set(rows.map((r) => r.user_id))];
+  const pm = ids.length ? Object.fromEntries((await q(sb.from('profiles').select('id,full_name').in('id', ids))).map((p) => [p.id, p.full_name])) : {};
+  $('page').innerHTML = `<div class="card"><div class="tbl-wrap">${rows.length ? `<table><thead><tr><th>التقييم</th><th>التعليق</th><th>المتجر</th><th>العميل</th><th>التاريخ</th><th></th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td style="white-space:nowrap">${'⭐'.repeat(r.rating)}</td><td>${esc(r.comment || '—')}</td><td>${esc(r.nurseries?.name || '')}</td><td>${esc(pm[r.user_id] || '')}</td><td class="who">${d1(r.created_at)}</td>
+      <td><button class="btn sm warn" onclick="delRow('reviews','id','${r.id}','حذف تقييم','${esc((r.comment || '').slice(0, 30)).replace(/'/g, '')}')">حذف</button></td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">ما فيه تقييمات</div>'}</div></div>`;
+};
+
+// ------------------------------------------------ فريق الإدارة
+VIEWS.team = async () => {
+  $('topTools').innerHTML = `<button class="btn" onclick="addAdmin()">＋ إضافة أدمن</button>`;
+  const [{ admins }, logs] = await Promise.all([invokeAdmin({ action: 'list_admins' }), q(sb.from('admin_audit').select('*').order('created_at', { ascending: false }).limit(150))]);
+  const names = Object.fromEntries(admins.map((a) => [a.user_id, a.profiles?.full_name || phoneView(a.profiles?.phone)]));
+  $('page').innerHTML = `
+    <div class="card"><h3>المشرفون</h3>
+      <p class="hint">المشرف يدخل اللوحة برقم جواله ورمز التحقق، ويقدر يستخدم التطبيق كعميل عادي.</p>
+      ${admins.map((a) => `<div class="list-row"><span><b>${esc(a.profiles?.full_name || '—')}</b> · <span dir="ltr">${phoneView(a.profiles?.phone)}</span> ${a.user_id === ME.id ? chip(['أنت','c-green']) : ''}</span>
+        <span>${a.user_id !== ME.id ? `<button class="btn sm warn" onclick="removeAdmin('${a.user_id}', '${esc(a.profiles?.full_name || '').replace(/'/g, '')}')">إزالة</button>` : ''}</span></div>`).join('')}
+    </div>
+    <div class="card"><h3>سجل العمليات</h3><div class="tbl-wrap">${logs.length ? `<table><thead><tr><th>الوقت</th><th>المشرف</th><th>العملية</th><th>على</th></tr></thead><tbody>
+      ${logs.map((l) => `<tr><td class="who" style="white-space:nowrap">${dt(l.created_at)}</td><td>${esc(names[l.admin_id] || '—')}</td><td><b>${esc(l.action)}</b></td><td>${esc(l.target || '')}</td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">لسا ما فيه عمليات</div>'}</div></div>`;
+};
+function addAdmin() {
+  modal(`<h3>إضافة أدمن</h3>
+    <p class="hint" style="margin:0 0 12px">لو الرقم مسجّل في التطبيق ينضاف للإدارة مع بقاء حسابه، ولو جديد ينشأ له حساب.</p>
+    <div class="field"><label>الاسم</label><input class="inp" id="adName"></div>
+    <div class="field"><label>رقم الجوال</label><input class="inp" id="adPhone" dir="ltr" inputmode="numeric" placeholder="05xxxxxxxx"></div>
+    <div class="foot"><button class="btn" id="adOk">إضافة</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('adOk').onclick = async () => {
+    try { $('adOk').disabled = true; await invokeAdmin({ action: 'add_admin', name: $('adName').value, phone: $('adPhone').value }); closeModal(); toast('تمت الإضافة'); VIEWS.team(); }
+    catch (e) { $('adOk').disabled = false; fail(e); }
+  };
+}
+async function removeAdmin(id, name) {
+  if (!(await confirmBox(`إزالة «${name}» من الإدارة؟`, 'إزالة'))) return;
+  try { await invokeAdmin({ action: 'remove_admin', user_id: id }); toast('تمت الإزالة'); VIEWS.team(); } catch (e) { fail(e); }
+}
+
+// ------------------------------------------------ الإعدادات
+async function saveSetting(key, value) {
+  await q(sb.from('app_settings').upsert({ key, value, updated_at: new Date().toISOString(), updated_by: ME.id }));
+  await audit('تعديل الإعدادات', key, value);
+}
+VIEWS.settings = async () => {
+  const rows = await q(sb.from('app_settings').select('key,value'));
+  const S = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  const sup = S.support || {}, mt = S.maintenance || {}, mv = S.min_version || {};
+  $('page').innerHTML = `<div class="cols">
+    <div class="card"><h3>نسبة الربح الافتراضية</h3>
+      <p class="hint">تنطبق على المتاجر الجديدة. لتغيير متجر معيّن روح «المتاجر والتجار».</p>
+      <div class="row"><div class="field"><label>النسبة ٪</label><input class="inp" type="number" min="0" max="99" step="0.5" id="stCom" value="${+(Number(S.default_commission_rate ?? 0.1) * 100).toFixed(2)}"></div>
+        <div style="flex:0"><button class="btn" id="stComOk" style="margin-bottom:12px">حفظ</button></div></div>
+      <button class="btn sec sm" id="stComAll">تطبيقها على كل المتاجر الحالية</button>
+    </div>
+    <div class="card"><h3>بيانات الدعم</h3>
+      <div class="field"><label>رقم الدعم</label><input class="inp" dir="ltr" id="stPh" value="${esc(sup.phone || '')}"></div>
+      <div class="field"><label>واتساب</label><input class="inp" dir="ltr" id="stWa" value="${esc(sup.whatsapp || '')}" placeholder="9665xxxxxxxx"></div>
+      <div class="field"><label>البريد</label><input class="inp" dir="ltr" id="stEm" value="${esc(sup.email || '')}"></div>
+      <button class="btn" id="stSupOk">حفظ</button>
+    </div>
+    <div class="card"><h3>وضع الصيانة</h3>
+      <p class="hint">يقفل التطبيق مؤقتًا للعملاء والتجار ويعرض رسالتك (من النسخة الجاية).</p>
+      <div class="field" style="flex-direction:row;align-items:center;gap:10px"><label class="switch"><input type="checkbox" id="stMt" ${mt.enabled ? 'checked' : ''}><span></span></label><b>${mt.enabled ? 'مفعّل الآن' : 'متوقف'}</b></div>
+      <div class="field"><label>الرسالة</label><textarea class="inp" id="stMtMsg">${esc(mt.message || '')}</textarea></div>
+      <button class="btn" id="stMtOk">حفظ</button>
+    </div>
+    <div class="card"><h3>إجبار التحديث</h3>
+      <p class="hint">أي نسخة أقدم من الرقم هنا تطلب من المستخدم يحدّث (من النسخة الجاية).</p>
+      <div class="row"><div class="field"><label>آيفون — أقل نسخة</label><input class="inp" dir="ltr" id="stIos" value="${esc(mv.ios || '0.0.0')}"></div>
+        <div class="field"><label>أندرويد — أقل نسخة</label><input class="inp" dir="ltr" id="stAnd" value="${esc(mv.android || '0.0.0')}"></div></div>
+      <div class="field"><label>الرسالة</label><input class="inp" id="stMvMsg" value="${esc(mv.message || '')}"></div>
+      <button class="btn" id="stMvOk">حفظ</button>
+    </div></div>`;
+  const pct = () => { const v = Number($('stCom').value); if (!(v >= 0 && v < 100)) { toast('النسبة بين ٠ و ٩٩', true); return null; } return v; };
+  $('stComOk').onclick = async () => { const v = pct(); if (v === null) return; try { await saveSetting('default_commission_rate', v / 100); toast('تم الحفظ'); } catch (e) { fail(e); } };
+  $('stComAll').onclick = async () => {
+    const v = pct(); if (v === null) return;
+    if (!(await confirmBox(`تغيير نسبة الربح لكل المتاجر إلى ${v}٪؟ (تنطبق على الطلبات الجديدة)`, 'تطبيق'))) return;
+    try { await saveSetting('default_commission_rate', v / 100); await q(sb.from('nurseries').update({ commission_rate: v / 100 }).not('id', 'is', null)); await audit('تطبيق نسبة على كل المتاجر', v + '%'); toast('تم التطبيق'); } catch (e) { fail(e); }
+  };
+  $('stSupOk').onclick = async () => { try { await saveSetting('support', { phone: $('stPh').value.trim(), whatsapp: $('stWa').value.trim(), email: $('stEm').value.trim() }); toast('تم الحفظ'); } catch (e) { fail(e); } };
+  $('stMtOk').onclick = async () => {
+    const on = $('stMt').checked;
+    if (on && !(await confirmBox('تفعيل الصيانة يقفل التطبيق على كل المستخدمين. متأكد؟', 'تفعيل'))) return;
+    try { await saveSetting('maintenance', { enabled: on, message: $('stMtMsg').value.trim() }); toast('تم الحفظ'); VIEWS.settings(); } catch (e) { fail(e); }
+  };
+  $('stMvOk').onclick = async () => {
+    const ok = (s) => /^\d+\.\d+\.\d+$/.test(s);
+    const ios = $('stIos').value.trim(), and = $('stAnd').value.trim();
+    if (!ok(ios) || !ok(and)) return toast('صيغة النسخة مثل 1.2.0', true);
+    try { await saveSetting('min_version', { ios, android: and, message: $('stMvMsg').value.trim() }); toast('تم الحفظ'); } catch (e) { fail(e); }
+  };
+};
+
+// ============================================================ تشغيل
+sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT' && ME) location.reload(); });
+boot().catch(fail);
+</script>
+</body>
+</html>
