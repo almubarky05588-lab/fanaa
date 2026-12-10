@@ -65,3 +65,22 @@ for name in ("build.gradle.kts", "build.gradle"):
             open(path, "w", encoding="utf-8").write(g)
     print(f"✅ app/{name}: بدون ضغط")
     break
+
+# ------------------------------------------------ تعطيل فحص lint في نسخة الإصدار
+# lint يتعطل على مكتبة firebase_core (خطأ داخلي في الأداة) فيوقف البناء
+for name in ("build.gradle.kts", "build.gradle"):
+    path = os.path.join(ROOT, "app", name)
+    if not os.path.exists(path):
+        continue
+    g = open(path, encoding="utf-8").read()
+    if "fenaa-no-lint" not in g:
+        kts = name.endswith(".kts")
+        block = ("\n    // fenaa-no-lint\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n"
+                 if kts else "\n    // fenaa-no-lint\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n")
+        i = g.find("android {")
+        if i >= 0:
+            j = i + len("android {")
+            g = g[:j] + block + g[j:]
+            open(path, "w", encoding="utf-8").write(g)
+    print(f"✅ app/{name}: بدون lint للإصدار")
+    break
