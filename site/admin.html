@@ -585,39 +585,173 @@ async function setUserActive(id, active, name) {
   try { await q(sb.from('profiles').update({ is_active: active }).eq('id', id)); await audit(active ? 'تفعيل حساب' : 'إيقاف حساب', name); toast('تم'); route(); } catch (e) { fail(e); }
 }
 
-// ------------------------------------------------ الماليات
+// ------------------------------------------------ المالية
+const DAYS = [[1, 'الأحد'], [2, 'الإثنين'], [3, 'الثلاثاء'], [4, 'الأربعاء'], [5, 'الخميس']];
+async function invokeMf(body) {
+  const { data, error } = await sb.functions.invoke('mf-suppliers', { body });
+  if (error) { let m = error.message; try { m = (await error.context.json()).error || m; } catch (_) {} throw new Error(m); }
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
 VIEWS.finance = async () => {
-  const [bal, pays] = await Promise.all([
+  const [bal, pays, rows, adj] = await Promise.all([
     q(sb.rpc('admin_balances')),
     q(sb.from('payouts').select('*, nurseries(name)').order('requested_at', { ascending: false }).limit(200)),
+    q(sb.from('app_settings').select('key,value').in('key', ['tax', 'payouts', 'default_commission_rate'])),
+    q(sb.from('payout_adjustments').select('*, nurseries(name)').order('created_at', { ascending: false }).limit(100)),
   ]);
+  const S = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  const T = { vat_rate: 0.15, vat_number: '', seller_name: 'فناء', ...(S.tax || {}) };
+  const PO = { split_enabled: false, deposit_days: [1], min_amount: 100, ...(S.payouts || {}) };
   window._bal = bal;
-  const t = bal.reduce((a, b) => ({ comm: a.comm + Number(b.commission), due: a.due + Math.max(0, Number(b.due)), owe: a.owe + Math.max(0, -Number(b.due)), paid: a.paid + Number(b.paid_out) }), { comm: 0, due: 0, owe: 0, paid: 0 });
+  const t = bal.reduce((a, b) => ({ comm: a.comm + Number(b.commission), due: a.due + Math.max(0, Number(b.due)), owe: a.owe + Math.max(0, -Number(b.due)), split: a.split + Number(b.split_net) }), { comm: 0, due: 0, owe: 0, split: 0 });
   const PS = { requested: ['طلب جديد','c-amber'], processing: ['قيد التحويل','c-blue'], paid: ['تم التحويل','c-green'], rejected: ['مرفوض','c-red'] };
   $('topTools').innerHTML = `<button class="btn sec" onclick="exportBalances()">⬇️ تصدير</button>`;
   $('page').innerHTML = `
     <div class="grid">
       <div class="kpi"><div class="l">إجمالي أرباح المنصة</div><div class="v" style="color:var(--green)">${money(t.comm)}</div><div class="s">من الطلبات المسلّمة</div></div>
-      <div class="kpi"><div class="l">مستحق للتجار</div><div class="v">${money(t.due)}</div><div class="s">من الدفع الإلكتروني</div></div>
-      <div class="kpi"><div class="l">مستحق للمنصة على التجار</div><div class="v" style="color:var(--clay)">${money(t.owe)}</div><div class="s">عمولة طلبات الدفع عند الاستلام</div></div>
-      <div class="kpi"><div class="l">تم تحويله للتجار</div><div class="v">${money(t.paid)}</div></div>
+      <div class="kpi"><div class="l">مستحق للتجار (تحويل يدوي)</div><div class="v">${money(t.due)}</div></div>
+      <div class="kpi"><div class="l">مستحق للمنصة على التجار</div><div class="v" style="color:var(--clay)">${money(t.owe)}</div><div class="s">عمولة الكاش والخصومات</div></div>
+      <div class="kpi"><div class="l">انودع تلقائيًا عبر ماي فاتورة</div><div class="v">${money(t.split)}</div></div>
     </div>
+
+    <div class="cols">
+      <div class="card"><h3>الضريبة والعمولة</h3>
+        <p class="hint">الأسعار في التطبيق شاملة الضريبة، والضريبة تنحسب منها وتطلع في الفاتورة.</p>
+        <div class="row">
+          <div class="field"><label>نسبة الضريبة ٪</label><input class="inp" type="number" min="0" max="30" step="0.5" id="fVat" value="${+(Number(T.vat_rate) * 100).toFixed(2)}"></div>
+          <div class="field"><label>نسبة التطبيق الافتراضية ٪</label><input class="inp" type="number" min="0" max="99" step="0.5" id="fCom" value="${+(Number(S.default_commission_rate ?? 0.1) * 100).toFixed(2)}"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>الرقم الضريبي للمنصة</label><input class="inp" dir="ltr" id="fVatNo" value="${esc(T.vat_number)}" placeholder="3xxxxxxxxxxxxx3"></div>
+          <div class="field"><label>الاسم في الفاتورة</label><input class="inp" id="fSeller" value="${esc(T.seller_name)}"></div>
+        </div>
+        <p class="hint">نسبة التطبيق هنا للمتاجر الجديدة، ونسبة كل متجر تتعدّل من «المتاجر والتجار».</p>
+        <button class="btn" id="fTaxOk">حفظ</button>
+      </div>
+
+      <div class="card"><h3>تحويلات التجار عبر ماي فاتورة</h3>
+        <div class="field" style="flex-direction:row;align-items:center;gap:10px">
+          <label class="switch"><input type="checkbox" id="fSplit" ${PO.split_enabled ? 'checked' : ''}><span></span></label>
+          <b>تقسيم الدفعات تلقائيًا ${PO.split_enabled ? chip(['مفعّل','c-green']) : chip(['متوقف','c-gray'])}</b>
+        </div>
+        <p class="hint">شغّله بعد ما تفعّل ماي فاتورة خدمة «تعدد الموردين» على حسابك. نسبتك تبقى لك، وصافي التاجر ينودع في حسابه البنكي مباشرة. التجار غير المسجّلين يكمل تحويلهم يدوي.</p>
+        <div class="field"><label>أيام التحويل الأسبوعية</label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">${DAYS.map(([d, l]) => `<label style="display:flex;gap:5px;align-items:center;font-weight:600"><input type="checkbox" class="fDay" value="${d}" ${PO.deposit_days.includes(d) ? 'checked' : ''}>${l}</label>`).join('')}</div>
+          <span class="who">ماي فاتورة يحوّل من الأحد للخميس فقط.</span></div>
+        <div class="field"><label>الحد الأدنى للتحويل (ر.س)</label><input class="inp" type="number" min="0" id="fMin" value="${Number(PO.min_amount)}" style="max-width:160px">
+          <span class="who">التاجر اللي رصيده أقل ما ينحوّل له، ورصيده يتجمّع للأسبوع الجاي.</span></div>
+        <button class="btn" id="fPoOk">حفظ</button>
+      </div>
+    </div>
+
     <div class="card"><h3>حسابات المتاجر</h3>
-      <p class="hint">الإلكتروني: المبلغ يوصل المنصة وتحوّل صافيه للتاجر. عند الاستلام: التاجر يستلم الكاش ويدين للمنصة بالعمولة.</p>
-      <div class="tbl-wrap"><table><thead><tr><th>المتجر</th><th>طلبات مسلّمة</th><th>المبيعات</th><th>العمولة</th><th>صافي إلكتروني</th><th>عمولة كاش</th><th>محوّل</th><th>الرصيد</th><th></th></tr></thead><tbody>
-      ${bal.map((b) => `<tr><td><b>${esc(b.name)}</b></td><td>${num(b.delivered_orders)}</td><td>${money(b.gross)}</td><td>${money(b.commission)}</td>
-        <td>${money(b.online_net)}</td><td>${money(b.cod_commission)}</td><td>${money(b.paid_out)}</td>
+      <p class="hint">الإلكتروني (يدوي): المبلغ يوصلك وتحوّل صافيه للتاجر. الإلكتروني (مقسّم): صافي التاجر انودع له مباشرة. الكاش: التاجر استلم المبلغ ويدين لك بالعمولة.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>المتجر</th><th>طلبات</th><th>المبيعات</th><th>العمولة</th><th>إلكتروني يدوي</th><th>مقسّم تلقائي</th><th>عمولة كاش</th><th>خصومات</th><th>محوّل</th><th>الرصيد</th><th>ماي فاتورة</th><th></th></tr></thead><tbody>
+      ${bal.map((b) => `<tr><td><b>${esc(b.name)}</b>${b.payout_hold ? `<div>${chip(['الحوالات موقوفة','c-red'])}</div><div class="who">${esc(b.payout_hold_reason || '')}</div>` : ''}</td>
+        <td>${num(b.delivered_orders)}</td><td>${money(b.gross)}</td><td>${money(b.commission)}</td>
+        <td>${money(b.online_net)}</td><td>${money(b.split_net)}</td><td>${money(b.cod_commission)}</td><td>${Number(b.adjustments) ? money(b.adjustments) : '—'}</td><td>${money(b.paid_out)}</td>
         <td><b style="color:${Number(b.due) >= 0 ? 'var(--ink)' : 'var(--clay)'}">${Number(b.due) >= 0 ? money(b.due) + ' للتاجر' : money(-b.due) + ' للمنصة'}</b></td>
-        <td>${Number(b.due) > 0 ? `<button class="btn sm" onclick="recordPayout('${b.nursery_id}', '${esc(b.name).replace(/'/g, '')}', ${Number(b.due)})">تسجيل تحويل</button>` : ''}</td></tr>`).join('')}
+        <td>${b.mf_supplier_code ? chip(['مورد #' + b.mf_supplier_code, 'c-green']) : b.has_iban ? chip(['غير مسجّل','c-gray']) : chip(['ما أدخل الآيبان','c-amber'])}</td>
+        <td style="white-space:nowrap">
+          ${Number(b.due) > 0 && !b.payout_hold ? `<button class="btn sm" onclick="recordPayout('${b.nursery_id}', '${esc(b.name).replace(/'/g, '')}', ${Number(b.due)})">تسجيل تحويل</button>` : ''}
+          <button class="btn sm sec" onclick="storeMoney('${b.nursery_id}')">إجراءات</button>
+        </td></tr>`).join('')}
       </tbody></table></div></div>
-    <div class="card"><h3>طلبات السحب والتحويلات</h3>
-      <div class="tbl-wrap">${pays.length ? `<table><thead><tr><th>المتجر</th><th>المبلغ</th><th>الآيبان</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة</th><th></th></tr></thead><tbody>
-        ${pays.map((p) => `<tr><td>${esc(p.nurseries?.name)}</td><td><b>${money(p.amount)}</b></td><td dir="ltr">${p.iban_last4 ? '••••' + esc(p.iban_last4) : '—'}</td>
-          <td>${dt(p.requested_at)}${p.paid_at ? `<div class="who">حُوّل ${d1(p.paid_at)}</div>` : ''}</td><td>${chip(PS[p.status])}</td><td>${esc(p.note || '')}</td>
-          <td style="white-space:nowrap">${['requested','processing'].includes(p.status) ? `<button class="btn sm" onclick="payoutSet('${p.id}','paid')">تم التحويل</button> <button class="btn sm warn" onclick="payoutSet('${p.id}','rejected')">رفض</button>` : ''}</td></tr>`).join('')}
-        </tbody></table>` : '<div class="empty">ما فيه طلبات سحب</div>'}</div></div>`;
+
+    <div class="cols">
+      <div class="card"><h3>طلبات السحب والتحويلات</h3>
+        <div class="tbl-wrap">${pays.length ? `<table><thead><tr><th>المتجر</th><th>المبلغ</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead><tbody>
+          ${pays.map((p) => `<tr><td>${esc(p.nurseries?.name)}<div class="who">${esc(p.note || '')}</div></td><td><b>${money(p.amount)}</b></td>
+            <td class="who">${dt(p.requested_at)}</td><td>${chip(PS[p.status])}</td>
+            <td style="white-space:nowrap">${['requested','processing'].includes(p.status) ? `<button class="btn sm" onclick="payoutSet('${p.id}','paid')">تم</button> <button class="btn sm warn" onclick="payoutSet('${p.id}','rejected')">رفض</button>` : ''}</td></tr>`).join('')}
+          </tbody></table>` : '<div class="empty">ما فيه تحويلات</div>'}</div></div>
+      <div class="card"><h3>الخصومات على التجار</h3>
+        ${adj.map((a) => `<div class="list-row"><span><b>${esc(a.nurseries?.name)}</b> · ${esc(a.reason)} ${a.via_mf ? chip(['من رصيد ماي فاتورة','c-blue']) : ''}<div class="who">${dt(a.created_at)}</div></span><b style="color:var(--clay)">${money(a.amount)}</b></div>`).join('') || '<div class="empty">ما فيه خصومات</div>'}
+      </div>
+    </div>`;
+
+  $('fTaxOk').onclick = async () => {
+    const vat = Number($('fVat').value), com = Number($('fCom').value);
+    if (!(vat >= 0 && vat <= 30)) return toast('نسبة الضريبة غير صحيحة', true);
+    if (!(com >= 0 && com < 100)) return toast('نسبة التطبيق بين ٠ و ٩٩', true);
+    try {
+      await saveSetting('tax', { vat_rate: vat / 100, vat_number: $('fVatNo').value.trim(), seller_name: $('fSeller').value.trim() || 'فناء' });
+      await saveSetting('default_commission_rate', com / 100);
+      toast('تم الحفظ — تنطبق على الطلبات الجديدة');
+    } catch (e) { fail(e); }
+  };
+  $('fPoOk').onclick = async () => {
+    const days = [...document.querySelectorAll('.fDay:checked')].map((x) => Number(x.value));
+    if (!days.length) return toast('اختر يوم تحويل واحد على الأقل', true);
+    const split = $('fSplit').checked;
+    if (split && !PO.split_enabled && !(await confirmBox('تشغيل التقسيم التلقائي؟ تأكد إن ماي فاتورة فعّلوا «تعدد الموردين» على حسابك، وإلا بتفشل الدفعات الإلكترونية للتجار المسجّلين.', 'تشغيل'))) return;
+    try {
+      await saveSetting('payouts', { split_enabled: split, deposit_days: days, min_amount: Number($('fMin').value) || 0 });
+      const changedDays = JSON.stringify(days) !== JSON.stringify(PO.deposit_days);
+      if (changedDays && bal.some((b) => b.mf_supplier_code)) {
+        const r = await invokeMf({ action: 'apply_schedule' });
+        if (r.errors?.length) toast('انحفظ، بس بعض التجار ما تحدّثوا: ' + r.errors[0], true); else toast('تم الحفظ وتحديث أيام التحويل عند ماي فاتورة');
+      } else toast('تم الحفظ');
+      VIEWS.finance();
+    } catch (e) { fail(e); }
+  };
 };
-function exportBalances() { csv('fenaa-balances', (window._bal || []).map((b) => ({ 'المتجر': b.name, 'طلبات مسلّمة': b.delivered_orders, 'المبيعات': b.gross, 'العمولة': b.commission, 'صافي إلكتروني': b.online_net, 'عمولة كاش': b.cod_commission, 'محوّل': b.paid_out, 'الرصيد': b.due }))); }
+function storeMoney(nid) {
+  const b = (window._bal || []).find((x) => x.nursery_id === nid); if (!b) return;
+  modal(`<h3>${esc(b.name)}</h3>
+    <div class="kv">
+      <b>الرصيد</b><span>${Number(b.due) >= 0 ? money(b.due) + ' للتاجر' : money(-b.due) + ' للمنصة'}</span>
+      <b>ماي فاتورة</b><span>${b.mf_supplier_code ? 'مسجّل — مورد #' + b.mf_supplier_code : b.has_iban ? 'غير مسجّل' : 'التاجر ما أدخل الآيبان في التطبيق'}</span>
+      <b>الحوالات</b><span>${b.payout_hold ? 'موقوفة: ' + esc(b.payout_hold_reason || '') : 'شغّالة'}</span>
+    </div>
+    <div id="mfDash"></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${b.has_iban ? `<button class="btn" onclick="mfAct('register','${nid}')">${b.mf_supplier_code ? 'تحديث بياناته في ماي فاتورة' : 'تسجيله كمورد في ماي فاتورة'}</button>` : ''}
+      ${b.mf_supplier_code ? `<button class="btn sec" onclick="mfStatus('${nid}')">رصيده في ماي فاتورة</button>` : ''}
+      ${b.payout_hold ? `<button class="btn" onclick="mfAct('release','${nid}')">فك إيقاف الحوالات</button>`
+                      : `<button class="btn warn" onclick="holdForm('${nid}')">إيقاف الحوالات</button>`}
+      <button class="btn warn" onclick="deductForm('${nid}', ${b.mf_supplier_code ? 'true' : 'false'})">خصم مبلغ من التاجر</button>
+      <button class="btn sec" onclick="closeModal()">إغلاق</button>
+    </div>`);
+}
+async function mfAct(action, nid, extra = {}) {
+  try {
+    await invokeMf({ action, nursery_id: nid, ...extra });
+    closeModal(); toast('تم'); VIEWS.finance();
+  } catch (e) { fail(e); }
+}
+async function mfStatus(nid) {
+  try {
+    const { dashboard: d } = await invokeMf({ action: 'status', nursery_id: nid });
+    $('mfDash').innerHTML = `<div class="kv" style="background:#f4f6f1;border-radius:10px;padding:10px">
+      <b>عدد العمليات</b><span>${num(d.TotalNumberOfTransactions)}</span><b>انودع له</b><span>${money(d.TotalDepositedAmount)}</span>
+      <b>ينتظر التحويل</b><span>${money(d.TotalAwaitingToTransfer)}</span><b>الرصيد الكلي</b><span>${money(d.TotalBalance)}</span>
+      <b>معتمد عندهم</b><span>${d.IsApproved ? 'نعم' : 'لا — بانتظار ماي فاتورة'}</span></div>`;
+  } catch (e) { fail(e); }
+}
+function holdForm(nid) {
+  modal(`<h3>إيقاف حوالات التاجر</h3><p class="hint" style="margin:0 0 12px">مبيعاته تكمل، بس فلوسه تنحجز وما تنحوّل له لين تفك الإيقاف.</p>
+    <div class="field"><label>السبب</label><textarea class="inp" id="hdR" placeholder="مثال: شكوى عميل قيد المراجعة"></textarea></div>
+    <div class="foot"><button class="btn warn" id="hdOk">إيقاف</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('hdOk').onclick = () => mfAct('hold', nid, { reason: $('hdR').value });
+}
+function deductForm(nid, viaMf) {
+  modal(`<h3>خصم من التاجر</h3>
+    <p class="hint" style="margin:0 0 12px">${viaMf ? 'ينسحب المبلغ من رصيده في ماي فاتورة لحسابك مباشرة.' : 'ينخصم من مستحقاته في اللوحة (من التحويل الجاي).'}</p>
+    <div class="field"><label>المبلغ (ر.س)</label><input class="inp" type="number" step="0.01" id="dcA"></div>
+    <div class="field"><label>السبب</label><input class="inp" id="dcR" placeholder="مثال: تعويض عميل عن طلب تالف"></div>
+    <div class="foot"><button class="btn warn" id="dcOk">خصم</button><button class="btn sec" onclick="closeModal()">رجوع</button></div>`);
+  $('dcOk').onclick = async () => {
+    const amount = Number($('dcA').value), reason = $('dcR').value.trim();
+    if (!(amount > 0)) return toast('اكتب المبلغ', true);
+    if (!reason) return toast('اكتب السبب', true);
+    if (!(await confirmBox(`خصم ${money(amount)} من التاجر؟`, 'خصم'))) return;
+    mfAct('deduct', nid, { amount, reason });
+  };
+}
+function exportBalances() { csv('fenaa-balances', (window._bal || []).map((b) => ({ 'المتجر': b.name, 'طلبات مسلّمة': b.delivered_orders, 'المبيعات': b.gross, 'العمولة': b.commission, 'إلكتروني يدوي': b.online_net, 'مقسّم تلقائي': b.split_net, 'عمولة كاش': b.cod_commission, 'خصومات': b.adjustments, 'محوّل': b.paid_out, 'الرصيد': b.due, 'مورد ماي فاتورة': b.mf_supplier_code || '' }))); }
+
 function recordPayout(nid, name, due) {
   modal(`<h3>تسجيل تحويل لـ «${esc(name)}»</h3>
     <p class="hint" style="margin:0 0 12px">سوّ التحويل البنكي أول، وبعدها سجّله هنا. المستحق الحالي: <b>${money(due)}</b></p>
