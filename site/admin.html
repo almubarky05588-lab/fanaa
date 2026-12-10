@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>لوحة تحكم فناء</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -26,13 +27,14 @@ a{color:var(--green)}
 .login-card h1{margin:0 0 4px;font-size:26px}
 .login-card p{margin:0 0 22px;color:var(--muted)}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.brand-dot{width:40px;height:40px;border-radius:12px;background:var(--deep);display:grid;place-items:center;color:var(--lime);font-weight:800;font-size:20px}
+.brand-dot{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;padding:5px;box-shadow:0 1px 4px #0c3e2a1f}
+.brand-dot img{width:100%;height:100%;object-fit:contain}
 
 /* ---------- الهيكل */
 #app{display:flex;min-height:100vh}
 #side{width:240px;flex:0 0 240px;background:var(--deep);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
 #side .brand{color:#fff;padding:0 8px}
-#side .brand-dot{background:var(--lime);color:var(--deep)}
+
 #nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#d8e6dd;text-decoration:none;font-weight:600;margin-bottom:2px}
 #nav a:hover{background:#ffffff12}
 #nav a.on{background:var(--lime);color:var(--deep)}
@@ -124,7 +126,7 @@ tr.click:hover td{background:#f8f9f5}
 <!-- ===================== الدخول ===================== -->
 <div id="login" class="hidden">
   <div class="login-card">
-    <div class="brand"><div class="brand-dot">ف</div><b style="font-size:18px">فناء</b></div>
+    <div class="brand"><div class="brand-dot"><img src="/logo.svg" alt="فناء"></div><b style="font-size:18px">فناء</b></div>
     <h1>لوحة التحكم</h1>
     <p>للإدارة فقط — ادخل برقم جوالك</p>
     <div id="stepPhone">
@@ -143,7 +145,7 @@ tr.click:hover td{background:#f8f9f5}
 <!-- ===================== اللوحة ===================== -->
 <div id="app" class="hidden">
   <aside id="side">
-    <div class="brand"><div class="brand-dot">ف</div><b style="font-size:18px">لوحة فناء</b></div>
+    <div class="brand"><div class="brand-dot"><img src="/logo.svg" alt="فناء"></div><b style="font-size:18px">لوحة فناء</b></div>
     <nav id="nav"></nav>
     <div style="padding:16px 8px 0;border-top:1px solid #ffffff1f;margin-top:16px">
       <div class="who" id="who" style="color:#b9cbbf"></div>
